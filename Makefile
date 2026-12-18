@@ -1,4 +1,4 @@
-.PHONY: infra-up infra-down db-migrate db-downgrade dev-web dev-api lint-web lint-api test-api test-api-integration test-api-all check
+.PHONY: infra-up infra-down db-migrate db-downgrade db-seed-handshapes dev-web dev-api lint-web lint-api test-api test-api-integration test-api-all check
 
 infra-up:
 	docker compose up -d
@@ -11,6 +11,9 @@ db-migrate:
 
 db-downgrade:
 	uv run --directory apps/api alembic downgrade -1
+
+db-seed-handshapes:
+	uv run --directory apps/api python -m app.db.seed_handshapes
 
 dev-web:
 	bun run dev:web

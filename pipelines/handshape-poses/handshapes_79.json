@@ -1,0 +1,8218 @@
+[
+  {
+    "code": "CM_01_A",
+    "family": "punho_fechado",
+    "label_pt": "CM 01 — A (punho fechado, polegar lateral)",
+    "ref_brito_46": "01",
+    "ref_pimenta_61": "01",
+    "ref_felipe_64": "01",
+    "ref_faria_79": "01",
+    "ref_signbank_ufsc": "CM_A",
+    "hamnosys_symbol": "hamfist,hamthumboutmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.18667,
+        0.07466,
+        0.17114,
+        0.96452
+      ],
+      "rightThumbProximal": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightThumbDistal": [
+        0.06976,
+        0.0,
+        0.0,
+        0.99756
+      ],
+      "rightIndexProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightIndexIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightIndexDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_02_S",
+    "family": "punho_fechado",
+    "label_pt": "CM 02 — S (punho fechado, polegar sobre os dedos)",
+    "ref_brito_46": "02",
+    "ref_pimenta_61": "02",
+    "ref_felipe_64": "02",
+    "ref_faria_79": "02",
+    "ref_signbank_ufsc": "CM_S",
+    "hamnosys_symbol": "hamfist,hamthumbacrossmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightIndexIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightIndexDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_03_T",
+    "family": "punho_fechado",
+    "label_pt": "CM 03 — T (polegar entre indicador e médio)",
+    "ref_brito_46": "03",
+    "ref_pimenta_61": "03",
+    "ref_felipe_64": "03",
+    "ref_faria_79": "03",
+    "ref_signbank_ufsc": "CM_T",
+    "hamnosys_symbol": "hamfist,hamthumbacrossmod,hamfinger2",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.48514,
+        0.35247,
+        0.35181,
+        0.71877
+      ],
+      "rightThumbProximal": [
+        0.40674,
+        0.0,
+        0.0,
+        0.91355
+      ],
+      "rightThumbDistal": [
+        0.34202,
+        0.0,
+        0.0,
+        0.93969
+      ],
+      "rightIndexProximal": [
+        0.64191,
+        -0.03364,
+        0.04009,
+        0.76499
+      ],
+      "rightIndexIntermediate": [
+        0.71934,
+        0.0,
+        0.0,
+        0.69466
+      ],
+      "rightIndexDistal": [
+        0.5373,
+        0.0,
+        0.0,
+        0.84339
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_04_E",
+    "family": "punho_fechado",
+    "label_pt": "CM 04 — E (dedos curvados sobre o polegar)",
+    "ref_brito_46": "04",
+    "ref_pimenta_61": "04",
+    "ref_felipe_64": "04",
+    "ref_faria_79": "04",
+    "ref_signbank_ufsc": "CM_E",
+    "hamnosys_symbol": "hamfist,hamfingerhookmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.48514,
+        0.35247,
+        0.35181,
+        0.71877
+      ],
+      "rightThumbProximal": [
+        0.40674,
+        0.0,
+        0.0,
+        0.91355
+      ],
+      "rightThumbDistal": [
+        0.34202,
+        0.0,
+        0.0,
+        0.93969
+      ],
+      "rightIndexProximal": [
+        0.5373,
+        0.0,
+        0.0,
+        0.84339
+      ],
+      "rightIndexIntermediate": [
+        0.67559,
+        0.0,
+        0.0,
+        0.73728
+      ],
+      "rightIndexDistal": [
+        0.60876,
+        0.0,
+        0.0,
+        0.79335
+      ],
+      "rightMiddleProximal": [
+        0.5373,
+        0.0,
+        0.0,
+        0.84339
+      ],
+      "rightMiddleIntermediate": [
+        0.67559,
+        0.0,
+        0.0,
+        0.73728
+      ],
+      "rightMiddleDistal": [
+        0.60876,
+        0.0,
+        0.0,
+        0.79335
+      ],
+      "rightRingProximal": [
+        0.5373,
+        0.0,
+        0.0,
+        0.84339
+      ],
+      "rightRingIntermediate": [
+        0.67559,
+        0.0,
+        0.0,
+        0.73728
+      ],
+      "rightRingDistal": [
+        0.60876,
+        0.0,
+        0.0,
+        0.79335
+      ],
+      "rightLittleProximal": [
+        0.5373,
+        0.0,
+        0.0,
+        0.84339
+      ],
+      "rightLittleIntermediate": [
+        0.67559,
+        0.0,
+        0.0,
+        0.73728
+      ],
+      "rightLittleDistal": [
+        0.60876,
+        0.0,
+        0.0,
+        0.79335
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_05_A_DEST",
+    "family": "punho_fechado",
+    "label_pt": "CM 05 — A com polegar estendido",
+    "ref_brito_46": "05",
+    "ref_pimenta_61": "05",
+    "ref_felipe_64": "05",
+    "ref_faria_79": "05",
+    "ref_signbank_ufsc": "CM_A_POL",
+    "hamnosys_symbol": "hamfist,hamthumbopenmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        -0.10569,
+        -0.11491,
+        0.16574,
+        0.97373
+      ],
+      "rightThumbProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightThumbDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightIndexIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightIndexDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_06_M_FECH",
+    "family": "punho_fechado",
+    "label_pt": "CM 06 — Punho com polegar sob 3 dedos",
+    "ref_brito_46": null,
+    "ref_pimenta_61": "06",
+    "ref_felipe_64": "06",
+    "ref_faria_79": "06",
+    "ref_signbank_ufsc": "CM_M_FECH",
+    "hamnosys_symbol": "hamfist,hamthumbacrossmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.45079,
+        0.32752,
+        0.31618,
+        0.76782
+      ],
+      "rightThumbProximal": [
+        0.30071,
+        0.0,
+        0.0,
+        0.95372
+      ],
+      "rightThumbDistal": [
+        0.25882,
+        0.0,
+        0.0,
+        0.96593
+      ],
+      "rightIndexProximal": [
+        0.66913,
+        0.0,
+        0.0,
+        0.74314
+      ],
+      "rightIndexIntermediate": [
+        0.70711,
+        0.0,
+        0.0,
+        0.70711
+      ],
+      "rightIndexDistal": [
+        0.5373,
+        0.0,
+        0.0,
+        0.84339
+      ],
+      "rightMiddleProximal": [
+        0.66913,
+        0.0,
+        0.0,
+        0.74314
+      ],
+      "rightMiddleIntermediate": [
+        0.70711,
+        0.0,
+        0.0,
+        0.70711
+      ],
+      "rightMiddleDistal": [
+        0.5373,
+        0.0,
+        0.0,
+        0.84339
+      ],
+      "rightRingProximal": [
+        0.66913,
+        0.0,
+        0.0,
+        0.74314
+      ],
+      "rightRingIntermediate": [
+        0.70711,
+        0.0,
+        0.0,
+        0.70711
+      ],
+      "rightRingDistal": [
+        0.5373,
+        0.0,
+        0.0,
+        0.84339
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_07_N_FECH",
+    "family": "punho_fechado",
+    "label_pt": "CM 07 — Punho com polegar sob 2 dedos",
+    "ref_brito_46": null,
+    "ref_pimenta_61": "07",
+    "ref_felipe_64": "07",
+    "ref_faria_79": "07",
+    "ref_signbank_ufsc": "CM_N_FECH",
+    "hamnosys_symbol": "hamfist,hamthumbacrossmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.25882,
+        0.0,
+        0.0,
+        0.96593
+      ],
+      "rightThumbDistal": [
+        0.20791,
+        0.0,
+        0.0,
+        0.97815
+      ],
+      "rightIndexProximal": [
+        0.65606,
+        0.0,
+        0.0,
+        0.75471
+      ],
+      "rightIndexIntermediate": [
+        0.70711,
+        0.0,
+        0.0,
+        0.70711
+      ],
+      "rightIndexDistal": [
+        0.5373,
+        0.0,
+        0.0,
+        0.84339
+      ],
+      "rightMiddleProximal": [
+        0.65606,
+        0.0,
+        0.0,
+        0.75471
+      ],
+      "rightMiddleIntermediate": [
+        0.70711,
+        0.0,
+        0.0,
+        0.70711
+      ],
+      "rightMiddleDistal": [
+        0.5373,
+        0.0,
+        0.0,
+        0.84339
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_08_A_CURV",
+    "family": "punho_fechado",
+    "label_pt": "CM 08 — A com polegar curvado lateral",
+    "ref_brito_46": null,
+    "ref_pimenta_61": "08",
+    "ref_felipe_64": "08",
+    "ref_faria_79": "08",
+    "ref_signbank_ufsc": "CM_A_CURV",
+    "hamnosys_symbol": "hamfist,hamthumboutmod,hamfingerbendmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.23188,
+        0.09229,
+        0.17932,
+        0.95161
+      ],
+      "rightThumbProximal": [
+        0.30071,
+        0.0,
+        0.0,
+        0.95372
+      ],
+      "rightThumbDistal": [
+        0.34202,
+        0.0,
+        0.0,
+        0.93969
+      ],
+      "rightIndexProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightIndexIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightIndexDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_09_S_ALT",
+    "family": "punho_fechado",
+    "label_pt": "CM 09 — Punho compacto com indicador saliente",
+    "ref_brito_46": null,
+    "ref_pimenta_61": null,
+    "ref_felipe_64": "09",
+    "ref_faria_79": "09",
+    "ref_signbank_ufsc": "CM_S_IND",
+    "hamnosys_symbol": "hamfist,hamthumbacrossmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.55919,
+        0.0,
+        0.0,
+        0.82904
+      ],
+      "rightIndexIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightIndexDistal": [
+        0.60876,
+        0.0,
+        0.0,
+        0.79335
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_10_A_OPOSTO",
+    "family": "punho_fechado",
+    "label_pt": "CM 10 — Punho com polegar oposto ao indicador",
+    "ref_brito_46": null,
+    "ref_pimenta_61": null,
+    "ref_felipe_64": null,
+    "ref_faria_79": "10",
+    "ref_signbank_ufsc": "CM_A_OP",
+    "hamnosys_symbol": "hamfist,hamthumbopenmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.36752,
+        0.3811,
+        0.28637,
+        0.79855
+      ],
+      "rightThumbProximal": [
+        0.21644,
+        0.0,
+        0.0,
+        0.9763
+      ],
+      "rightThumbDistal": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightIndexProximal": [
+        0.60876,
+        0.0,
+        0.0,
+        0.79335
+      ],
+      "rightIndexIntermediate": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightIndexDistal": [
+        0.55919,
+        0.0,
+        0.0,
+        0.82904
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_11_B_PLANA",
+    "family": "mao_aberta",
+    "label_pt": "CM 11 — B (mão plana, dedos unidos, polegar aduzido)",
+    "ref_brito_46": "06",
+    "ref_pimenta_61": "09",
+    "ref_felipe_64": "10",
+    "ref_faria_79": "11",
+    "ref_signbank_ufsc": "CM_B",
+    "hamnosys_symbol": "hamflathand,hamthumbacrossmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_12_B_ABERTA",
+    "family": "mao_aberta",
+    "label_pt": "CM 12 — B com polegar estendido",
+    "ref_brito_46": "07",
+    "ref_pimenta_61": "10",
+    "ref_felipe_64": "11",
+    "ref_faria_79": "12",
+    "ref_signbank_ufsc": "CM_B_POL",
+    "hamnosys_symbol": "hamflathand,hamthumboutmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        -0.10569,
+        -0.11491,
+        0.16574,
+        0.97373
+      ],
+      "rightThumbProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightThumbDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_13_5_ABERTA",
+    "family": "mao_aberta",
+    "label_pt": "CM 13 — 5 (mão aberta, dedos estendidos e separados)",
+    "ref_brito_46": "08",
+    "ref_pimenta_61": "11",
+    "ref_felipe_64": "12",
+    "ref_faria_79": "13",
+    "ref_signbank_ufsc": "CM_5",
+    "hamnosys_symbol": "hamfinger2345,hamthumboutmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        -0.10569,
+        -0.11491,
+        0.16574,
+        0.97373
+      ],
+      "rightThumbProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightThumbDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.08716,
+        0.99619
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.0,
+        0.0,
+        0.02618,
+        0.99966
+      ],
+      "rightMiddleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.0,
+        0.0,
+        -0.0349,
+        0.99939
+      ],
+      "rightRingIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleProximal": [
+        0.0,
+        0.0,
+        -0.08716,
+        0.99619
+      ],
+      "rightLittleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_14_4_ABERTA",
+    "family": "mao_aberta",
+    "label_pt": "CM 14 — 4 (quatro dedos separados, polegar aduzido)",
+    "ref_brito_46": "09",
+    "ref_pimenta_61": "12",
+    "ref_felipe_64": "13",
+    "ref_faria_79": "14",
+    "ref_signbank_ufsc": "CM_4",
+    "hamnosys_symbol": "hamfinger2345,hamthumbacrossmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.08716,
+        0.99619
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.0,
+        0.0,
+        0.02618,
+        0.99966
+      ],
+      "rightMiddleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.0,
+        0.0,
+        -0.0349,
+        0.99939
+      ],
+      "rightRingIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleProximal": [
+        0.0,
+        0.0,
+        -0.08716,
+        0.99619
+      ],
+      "rightLittleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_15_B_DOBRADA",
+    "family": "mao_aberta",
+    "label_pt": "CM 15 — B dobrada (90° na articulação proximal)",
+    "ref_brito_46": "10",
+    "ref_pimenta_61": "13",
+    "ref_felipe_64": "14",
+    "ref_faria_79": "15",
+    "ref_signbank_ufsc": "CM_B_DOB",
+    "hamnosys_symbol": "hamflathand,hamfingerbendmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.67559,
+        0.0,
+        0.0,
+        0.73728
+      ],
+      "rightIndexIntermediate": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightIndexDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightMiddleProximal": [
+        0.67559,
+        0.0,
+        0.0,
+        0.73728
+      ],
+      "rightMiddleIntermediate": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightMiddleDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightRingProximal": [
+        0.67559,
+        0.0,
+        0.0,
+        0.73728
+      ],
+      "rightRingIntermediate": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightRingDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightLittleProximal": [
+        0.67559,
+        0.0,
+        0.0,
+        0.73728
+      ],
+      "rightLittleIntermediate": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightLittleDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_16_B_DOBRADA_POL",
+    "family": "mao_aberta",
+    "label_pt": "CM 16 — B dobrada com polegar estendido",
+    "ref_brito_46": "11",
+    "ref_pimenta_61": "14",
+    "ref_felipe_64": "15",
+    "ref_faria_79": "16",
+    "ref_signbank_ufsc": "CM_B_DOB_POL",
+    "hamnosys_symbol": "hamflathand,hamfingerbendmod,hamthumboutmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        -0.10569,
+        -0.11491,
+        0.16574,
+        0.97373
+      ],
+      "rightThumbProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightThumbDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexProximal": [
+        0.67559,
+        0.0,
+        0.0,
+        0.73728
+      ],
+      "rightIndexIntermediate": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightIndexDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightMiddleProximal": [
+        0.67559,
+        0.0,
+        0.0,
+        0.73728
+      ],
+      "rightMiddleIntermediate": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightMiddleDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightRingProximal": [
+        0.67559,
+        0.0,
+        0.0,
+        0.73728
+      ],
+      "rightRingIntermediate": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightRingDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightLittleProximal": [
+        0.67559,
+        0.0,
+        0.0,
+        0.73728
+      ],
+      "rightLittleIntermediate": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightLittleDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_17_5_DOBRADA",
+    "family": "mao_aberta",
+    "label_pt": "CM 17 — 5 dobrada (dedos separados em ângulo reto)",
+    "ref_brito_46": null,
+    "ref_pimenta_61": "15",
+    "ref_felipe_64": "16",
+    "ref_faria_79": "17",
+    "ref_signbank_ufsc": "CM_5_DOB",
+    "hamnosys_symbol": "hamfinger2345,hamfingerbendmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        -0.10569,
+        -0.11491,
+        0.16574,
+        0.97373
+      ],
+      "rightThumbProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightThumbDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexProximal": [
+        0.62693,
+        -0.05485,
+        0.06773,
+        0.77419
+      ],
+      "rightIndexIntermediate": [
+        0.10453,
+        0.0,
+        0.0,
+        0.99452
+      ],
+      "rightIndexDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightMiddleProximal": [
+        0.6291,
+        -0.01647,
+        0.02034,
+        0.77688
+      ],
+      "rightMiddleIntermediate": [
+        0.10453,
+        0.0,
+        0.0,
+        0.99452
+      ],
+      "rightMiddleDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightRingProximal": [
+        0.62894,
+        0.02196,
+        -0.02712,
+        0.77667
+      ],
+      "rightRingIntermediate": [
+        0.10453,
+        0.0,
+        0.0,
+        0.99452
+      ],
+      "rightRingDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightLittleProximal": [
+        0.62693,
+        0.05485,
+        -0.06773,
+        0.77419
+      ],
+      "rightLittleIntermediate": [
+        0.10453,
+        0.0,
+        0.0,
+        0.99452
+      ],
+      "rightLittleDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_18_B_CONCHA",
+    "family": "mao_aberta",
+    "label_pt": "CM 18 — Mão em concha (dedos unidos levemente curvados)",
+    "ref_brito_46": "12",
+    "ref_pimenta_61": "16",
+    "ref_felipe_64": "17",
+    "ref_faria_79": "18",
+    "ref_signbank_ufsc": "CM_CONCHA",
+    "hamnosys_symbol": "hamflathand,hamfingercurvedmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.18667,
+        0.07466,
+        0.17114,
+        0.96452
+      ],
+      "rightThumbProximal": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightThumbDistal": [
+        0.06976,
+        0.0,
+        0.0,
+        0.99756
+      ],
+      "rightIndexProximal": [
+        0.19081,
+        0.0,
+        0.0,
+        0.98163
+      ],
+      "rightIndexIntermediate": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexDistal": [
+        0.19081,
+        0.0,
+        0.0,
+        0.98163
+      ],
+      "rightMiddleProximal": [
+        0.19081,
+        0.0,
+        0.0,
+        0.98163
+      ],
+      "rightMiddleIntermediate": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightMiddleDistal": [
+        0.19081,
+        0.0,
+        0.0,
+        0.98163
+      ],
+      "rightRingProximal": [
+        0.19081,
+        0.0,
+        0.0,
+        0.98163
+      ],
+      "rightRingIntermediate": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightRingDistal": [
+        0.19081,
+        0.0,
+        0.0,
+        0.98163
+      ],
+      "rightLittleProximal": [
+        0.19081,
+        0.0,
+        0.0,
+        0.98163
+      ],
+      "rightLittleIntermediate": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightLittleDistal": [
+        0.19081,
+        0.0,
+        0.0,
+        0.98163
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_19_B_SEMI",
+    "family": "mao_aberta",
+    "label_pt": "CM 19 — B semi-inclinada",
+    "ref_brito_46": null,
+    "ref_pimenta_61": "17",
+    "ref_felipe_64": "18",
+    "ref_faria_79": "19",
+    "ref_signbank_ufsc": "CM_B_SEMI",
+    "hamnosys_symbol": "hamflathand,hamfingerstraightmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.18667,
+        0.07466,
+        0.17114,
+        0.96452
+      ],
+      "rightThumbProximal": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightThumbDistal": [
+        0.06976,
+        0.0,
+        0.0,
+        0.99756
+      ],
+      "rightIndexProximal": [
+        0.30071,
+        0.0,
+        0.0,
+        0.95372
+      ],
+      "rightIndexIntermediate": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.30071,
+        0.0,
+        0.0,
+        0.95372
+      ],
+      "rightMiddleIntermediate": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.30071,
+        0.0,
+        0.0,
+        0.95372
+      ],
+      "rightRingIntermediate": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightRingDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleProximal": [
+        0.30071,
+        0.0,
+        0.0,
+        0.95372
+      ],
+      "rightLittleIntermediate": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightLittleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_20_5_AMPLA",
+    "family": "mao_aberta",
+    "label_pt": "CM 20 — 5 hiperestendida (abertura máxima)",
+    "ref_brito_46": null,
+    "ref_pimenta_61": null,
+    "ref_felipe_64": "19",
+    "ref_faria_79": "20",
+    "ref_signbank_ufsc": "CM_5_MAX",
+    "hamnosys_symbol": "hamfinger2345,hamthumbopenmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        -0.18429,
+        -0.18725,
+        0.18429,
+        0.94711
+      ],
+      "rightThumbProximal": [
+        -0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightThumbDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.13917,
+        0.99027
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.0,
+        0.0,
+        0.04362,
+        0.99905
+      ],
+      "rightMiddleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.0,
+        0.0,
+        -0.04362,
+        0.99905
+      ],
+      "rightRingIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleProximal": [
+        0.0,
+        0.0,
+        -0.13917,
+        0.99027
+      ],
+      "rightLittleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_21_B_MEDIO_FLET",
+    "family": "mao_aberta",
+    "label_pt": "CM 21 — Mão aberta com dedo médio projetado",
+    "ref_brito_46": "13",
+    "ref_pimenta_61": "18",
+    "ref_felipe_64": "20",
+    "ref_faria_79": "21",
+    "ref_signbank_ufsc": "CM_5_MED",
+    "hamnosys_symbol": "hamfinger2345,hammiddlefinger,hamfingerbendmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        -0.10569,
+        -0.11491,
+        0.16574,
+        0.97373
+      ],
+      "rightThumbProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightThumbDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.08716,
+        0.99619
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.46175,
+        0.0,
+        0.0,
+        0.88701
+      ],
+      "rightMiddleIntermediate": [
+        0.13053,
+        0.0,
+        0.0,
+        0.99144
+      ],
+      "rightMiddleDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightRingProximal": [
+        0.0,
+        0.0,
+        -0.08716,
+        0.99619
+      ],
+      "rightRingIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleProximal": [
+        0.0,
+        0.0,
+        -0.08716,
+        0.99619
+      ],
+      "rightLittleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_22_B_ANELAR_FLET",
+    "family": "mao_aberta",
+    "label_pt": "CM 22 — Mão aberta com anelar projetado",
+    "ref_brito_46": null,
+    "ref_pimenta_61": "19",
+    "ref_felipe_64": "21",
+    "ref_faria_79": "22",
+    "ref_signbank_ufsc": "CM_5_ANE",
+    "hamnosys_symbol": "hamfinger2345,hamringfinger,hamfingerbendmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        -0.10569,
+        -0.11491,
+        0.16574,
+        0.97373
+      ],
+      "rightThumbProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightThumbDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.08716,
+        0.99619
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.46175,
+        0.0,
+        0.0,
+        0.88701
+      ],
+      "rightRingIntermediate": [
+        0.13053,
+        0.0,
+        0.0,
+        0.99144
+      ],
+      "rightRingDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightLittleProximal": [
+        0.0,
+        0.0,
+        -0.08716,
+        0.99619
+      ],
+      "rightLittleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_23_1_IND",
+    "family": "um_dedo",
+    "label_pt": "CM 23 — 1 (indicador estendido)",
+    "ref_brito_46": "14",
+    "ref_pimenta_61": "20",
+    "ref_felipe_64": "22",
+    "ref_faria_79": "23",
+    "ref_signbank_ufsc": "CM_1",
+    "hamnosys_symbol": "hamfinger2,hamthumbacrossmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_24_D",
+    "family": "um_dedo",
+    "label_pt": "CM 24 — D (indicador estendido, polegar toca médio)",
+    "ref_brito_46": "15",
+    "ref_pimenta_61": "21",
+    "ref_felipe_64": "23",
+    "ref_faria_79": "24",
+    "ref_signbank_ufsc": "CM_D",
+    "hamnosys_symbol": "hamfinger2,hamthumbopenmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.36752,
+        0.3811,
+        0.28637,
+        0.79855
+      ],
+      "rightThumbProximal": [
+        0.21644,
+        0.0,
+        0.0,
+        0.9763
+      ],
+      "rightThumbDistal": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.51504,
+        0.0,
+        0.0,
+        0.85717
+      ],
+      "rightMiddleIntermediate": [
+        0.55919,
+        0.0,
+        0.0,
+        0.82904
+      ],
+      "rightMiddleDistal": [
+        0.42262,
+        0.0,
+        0.0,
+        0.90631
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_25_G",
+    "family": "um_dedo",
+    "label_pt": "CM 25 — G (indicador e polegar paralelos)",
+    "ref_brito_46": "16",
+    "ref_pimenta_61": "22",
+    "ref_felipe_64": "24",
+    "ref_faria_79": "25",
+    "ref_signbank_ufsc": "CM_G",
+    "hamnosys_symbol": "hamfinger2,hamthumboutmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.0928,
+        0.0293,
+        0.15945,
+        0.9824
+      ],
+      "rightThumbProximal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightThumbDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_26_L",
+    "family": "um_dedo",
+    "label_pt": "CM 26 — L (indicador e polegar em ângulo reto)",
+    "ref_brito_46": "17",
+    "ref_pimenta_61": "23",
+    "ref_felipe_64": "25",
+    "ref_faria_79": "26",
+    "ref_signbank_ufsc": "CM_L",
+    "hamnosys_symbol": "hamfinger2,hamthumbopenmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        -0.10569,
+        -0.11491,
+        0.16574,
+        0.97373
+      ],
+      "rightThumbProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightThumbDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_27_X",
+    "family": "um_dedo",
+    "label_pt": "CM 27 — X (indicador em gancho)",
+    "ref_brito_46": "18",
+    "ref_pimenta_61": "24",
+    "ref_felipe_64": "26",
+    "ref_faria_79": "27",
+    "ref_signbank_ufsc": "CM_X",
+    "hamnosys_symbol": "hamfinger2,hamfingerhookmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightIndexIntermediate": [
+        0.60876,
+        0.0,
+        0.0,
+        0.79335
+      ],
+      "rightIndexDistal": [
+        0.5373,
+        0.0,
+        0.0,
+        0.84339
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_28_X_POL",
+    "family": "um_dedo",
+    "label_pt": "CM 28 — X com polegar estendido (gancho aberto)",
+    "ref_brito_46": "19",
+    "ref_pimenta_61": "25",
+    "ref_felipe_64": "27",
+    "ref_faria_79": "28",
+    "ref_signbank_ufsc": "CM_X_POL",
+    "hamnosys_symbol": "hamfinger2,hamfingerhookmod,hamthumboutmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        -0.10569,
+        -0.11491,
+        0.16574,
+        0.97373
+      ],
+      "rightThumbProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightThumbDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexProximal": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightIndexIntermediate": [
+        0.60876,
+        0.0,
+        0.0,
+        0.79335
+      ],
+      "rightIndexDistal": [
+        0.5373,
+        0.0,
+        0.0,
+        0.84339
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_29_I",
+    "family": "um_dedo",
+    "label_pt": "CM 29 — I (dedo mínimo estendido)",
+    "ref_brito_46": "20",
+    "ref_pimenta_61": "26",
+    "ref_felipe_64": "28",
+    "ref_faria_79": "29",
+    "ref_signbank_ufsc": "CM_I",
+    "hamnosys_symbol": "hamfinger2,hampinky,hamthumbacrossmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightIndexIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightIndexDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_30_Y",
+    "family": "um_dedo",
+    "label_pt": "CM 30 — Y (polegar e mínimo estendidos)",
+    "ref_brito_46": "21",
+    "ref_pimenta_61": "27",
+    "ref_felipe_64": "29",
+    "ref_faria_79": "30",
+    "ref_signbank_ufsc": "CM_Y",
+    "hamnosys_symbol": "hamfinger2,hampinky,hamthumboutmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        -0.10569,
+        -0.11491,
+        0.16574,
+        0.97373
+      ],
+      "rightThumbProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightThumbDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightIndexIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightIndexDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.0,
+        0.0,
+        -0.08716,
+        0.99619
+      ],
+      "rightLittleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_31_I_CURV",
+    "family": "um_dedo",
+    "label_pt": "CM 31 — Mínimo curvado em gancho",
+    "ref_brito_46": null,
+    "ref_pimenta_61": "28",
+    "ref_felipe_64": "30",
+    "ref_faria_79": "31",
+    "ref_signbank_ufsc": "CM_I_CURV",
+    "hamnosys_symbol": "hampinky,hamfingerhookmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightIndexIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightIndexDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightLittleIntermediate": [
+        0.60876,
+        0.0,
+        0.0,
+        0.79335
+      ],
+      "rightLittleDistal": [
+        0.5373,
+        0.0,
+        0.0,
+        0.84339
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_32_MEDIO_EST",
+    "family": "um_dedo",
+    "label_pt": "CM 32 — Dedo médio estendido isolado",
+    "ref_brito_46": "22",
+    "ref_pimenta_61": "29",
+    "ref_felipe_64": "31",
+    "ref_faria_79": "32",
+    "ref_signbank_ufsc": "CM_MED",
+    "hamnosys_symbol": "hammiddlefinger",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightIndexIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightIndexDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightMiddleProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_33_MEDIO_CURV",
+    "family": "um_dedo",
+    "label_pt": "CM 33 — Dedo médio curvado com polegar aberto",
+    "ref_brito_46": null,
+    "ref_pimenta_61": "30",
+    "ref_felipe_64": "32",
+    "ref_faria_79": "33",
+    "ref_signbank_ufsc": "CM_MED_CURV",
+    "hamnosys_symbol": "hammiddlefinger,hamfingerbendmod,hamthumboutmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        -0.10569,
+        -0.11491,
+        0.16574,
+        0.97373
+      ],
+      "rightThumbProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightThumbDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightIndexIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightIndexDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightMiddleProximal": [
+        0.46175,
+        0.0,
+        0.0,
+        0.88701
+      ],
+      "rightMiddleIntermediate": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightMiddleDistal": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_34_IND_DOBR",
+    "family": "um_dedo",
+    "label_pt": "CM 34 — Indicador dobrado na base (90°)",
+    "ref_brito_46": null,
+    "ref_pimenta_61": null,
+    "ref_felipe_64": "33",
+    "ref_faria_79": "34",
+    "ref_signbank_ufsc": "CM_1_DOB",
+    "hamnosys_symbol": "hamfinger2,hamfingerbendmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.67559,
+        0.0,
+        0.0,
+        0.73728
+      ],
+      "rightIndexIntermediate": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightIndexDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_35_L_CURV",
+    "family": "um_dedo",
+    "label_pt": "CM 35 — L com indicador curvado",
+    "ref_brito_46": null,
+    "ref_pimenta_61": null,
+    "ref_felipe_64": null,
+    "ref_faria_79": "35",
+    "ref_signbank_ufsc": "CM_L_CURV",
+    "hamnosys_symbol": "hamfinger2,hamfingercurvedmod,hamthumboutmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        -0.10569,
+        -0.11491,
+        0.16574,
+        0.97373
+      ],
+      "rightThumbProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightThumbDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexProximal": [
+        0.30071,
+        0.0,
+        0.0,
+        0.95372
+      ],
+      "rightIndexIntermediate": [
+        0.42262,
+        0.0,
+        0.0,
+        0.90631
+      ],
+      "rightIndexDistal": [
+        0.34202,
+        0.0,
+        0.0,
+        0.93969
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_36_V",
+    "family": "dois_dedos",
+    "label_pt": "CM 36 — V / 2 (indicador e médio separados)",
+    "ref_brito_46": "23",
+    "ref_pimenta_61": "31",
+    "ref_felipe_64": "34",
+    "ref_faria_79": "36",
+    "ref_signbank_ufsc": "CM_V",
+    "hamnosys_symbol": "hamfinger23spread,hamthumbacrossmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.08716,
+        0.99619
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.0,
+        0.0,
+        -0.08716,
+        0.99619
+      ],
+      "rightMiddleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_37_U",
+    "family": "dois_dedos",
+    "label_pt": "CM 37 — U (indicador e médio unidos)",
+    "ref_brito_46": "24",
+    "ref_pimenta_61": "32",
+    "ref_felipe_64": "35",
+    "ref_faria_79": "37",
+    "ref_signbank_ufsc": "CM_U",
+    "hamnosys_symbol": "hamfinger23,hamthumbacrossmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_38_R",
+    "family": "dois_dedos",
+    "label_pt": "CM 38 — R (indicador e médio cruzados)",
+    "ref_brito_46": "25",
+    "ref_pimenta_61": "33",
+    "ref_felipe_64": "36",
+    "ref_faria_79": "38",
+    "ref_signbank_ufsc": "CM_R",
+    "hamnosys_symbol": "hamfinger23,hamfingercrossmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.04351,
+        0.00304,
+        -0.06969,
+        0.99661
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.10427,
+        -0.00729,
+        0.06937,
+        0.9921
+      ],
+      "rightMiddleIntermediate": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_39_K",
+    "family": "dois_dedos",
+    "label_pt": "CM 39 — K / P (indicador e médio com polegar entre eles)",
+    "ref_brito_46": "26",
+    "ref_pimenta_61": "34",
+    "ref_felipe_64": "37",
+    "ref_faria_79": "39",
+    "ref_signbank_ufsc": "CM_K",
+    "hamnosys_symbol": "hamfinger23spread,hamthumbopenmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.24981,
+        0.25767,
+        0.20994,
+        0.90947
+      ],
+      "rightThumbProximal": [
+        0.13053,
+        0.0,
+        0.0,
+        0.99144
+      ],
+      "rightThumbDistal": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.08716,
+        0.99619
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.30042,
+        0.01312,
+        -0.0416,
+        0.95281
+      ],
+      "rightMiddleIntermediate": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_40_H",
+    "family": "dois_dedos",
+    "label_pt": "CM 40 — H (indicador e médio estendidos com polegar intermediário)",
+    "ref_brito_46": "27",
+    "ref_pimenta_61": "35",
+    "ref_felipe_64": "38",
+    "ref_faria_79": "40",
+    "ref_signbank_ufsc": "CM_H",
+    "hamnosys_symbol": "hamfinger23,hamthumbopenmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.27534,
+        0.27623,
+        0.22131,
+        0.89382
+      ],
+      "rightThumbProximal": [
+        0.10453,
+        0.0,
+        0.0,
+        0.99452
+      ],
+      "rightThumbDistal": [
+        0.06976,
+        0.0,
+        0.0,
+        0.99756
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.15643,
+        0.0,
+        0.0,
+        0.98769
+      ],
+      "rightMiddleIntermediate": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_41_V_CURV",
+    "family": "dois_dedos",
+    "label_pt": "CM 41 — V curvado (garra dupla)",
+    "ref_brito_46": "28",
+    "ref_pimenta_61": "36",
+    "ref_felipe_64": "39",
+    "ref_faria_79": "41",
+    "ref_signbank_ufsc": "CM_V_CURV",
+    "hamnosys_symbol": "hamfinger23spread,hamfingerhookmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.21591,
+        -0.0151,
+        0.0681,
+        0.97392
+      ],
+      "rightIndexIntermediate": [
+        0.5373,
+        0.0,
+        0.0,
+        0.84339
+      ],
+      "rightIndexDistal": [
+        0.46175,
+        0.0,
+        0.0,
+        0.88701
+      ],
+      "rightMiddleProximal": [
+        0.21591,
+        0.0151,
+        -0.0681,
+        0.97392
+      ],
+      "rightMiddleIntermediate": [
+        0.5373,
+        0.0,
+        0.0,
+        0.84339
+      ],
+      "rightMiddleDistal": [
+        0.46175,
+        0.0,
+        0.0,
+        0.88701
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_42_U_CURV",
+    "family": "dois_dedos",
+    "label_pt": "CM 42 — U curvado (indicador e médio unidos em gancho)",
+    "ref_brito_46": "29",
+    "ref_pimenta_61": "37",
+    "ref_felipe_64": "40",
+    "ref_faria_79": "42",
+    "ref_signbank_ufsc": "CM_U_CURV",
+    "hamnosys_symbol": "hamfinger23,hamfingerhookmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightIndexIntermediate": [
+        0.60876,
+        0.0,
+        0.0,
+        0.79335
+      ],
+      "rightIndexDistal": [
+        0.5373,
+        0.0,
+        0.0,
+        0.84339
+      ],
+      "rightMiddleProximal": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightMiddleIntermediate": [
+        0.60876,
+        0.0,
+        0.0,
+        0.79335
+      ],
+      "rightMiddleDistal": [
+        0.5373,
+        0.0,
+        0.0,
+        0.84339
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_43_V_POL",
+    "family": "dois_dedos",
+    "label_pt": "CM 43 — 3 em LIBRAS / V com polegar aberto",
+    "ref_brito_46": "30",
+    "ref_pimenta_61": "38",
+    "ref_felipe_64": "41",
+    "ref_faria_79": "43",
+    "ref_signbank_ufsc": "CM_3_LIBRAS",
+    "hamnosys_symbol": "hamfinger23spread,hamthumboutmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        -0.10569,
+        -0.11491,
+        0.16574,
+        0.97373
+      ],
+      "rightThumbProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightThumbDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.08716,
+        0.99619
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.0,
+        0.0,
+        -0.08716,
+        0.99619
+      ],
+      "rightMiddleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_44_U_POL",
+    "family": "dois_dedos",
+    "label_pt": "CM 44 — U com polegar estendido",
+    "ref_brito_46": "31",
+    "ref_pimenta_61": "39",
+    "ref_felipe_64": "42",
+    "ref_faria_79": "44",
+    "ref_signbank_ufsc": "CM_U_POL",
+    "hamnosys_symbol": "hamfinger23,hamthumboutmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        -0.10569,
+        -0.11491,
+        0.16574,
+        0.97373
+      ],
+      "rightThumbProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightThumbDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_45_N_DEDOS",
+    "family": "dois_dedos",
+    "label_pt": "CM 45 — N (indicador e médio apontados para baixo)",
+    "ref_brito_46": "32",
+    "ref_pimenta_61": "40",
+    "ref_felipe_64": "43",
+    "ref_faria_79": "45",
+    "ref_signbank_ufsc": "CM_N",
+    "hamnosys_symbol": "hamfinger23,hamfingerbendmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.67559,
+        0.0,
+        0.0,
+        0.73728
+      ],
+      "rightIndexIntermediate": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightIndexDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightMiddleProximal": [
+        0.67559,
+        0.0,
+        0.0,
+        0.73728
+      ],
+      "rightMiddleIntermediate": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightMiddleDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_46_ILY_2",
+    "family": "dois_dedos",
+    "label_pt": "CM 46 — Indicador e mínimo estendidos (chifres)",
+    "ref_brito_46": "33",
+    "ref_pimenta_61": "41",
+    "ref_felipe_64": "44",
+    "ref_faria_79": "46",
+    "ref_signbank_ufsc": "CM_CHIFRES",
+    "hamnosys_symbol": "hamfinger2,hampinky,hamthumbacrossmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.08716,
+        0.99619
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.0,
+        0.0,
+        -0.08716,
+        0.99619
+      ],
+      "rightLittleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_47_ILY",
+    "family": "dois_dedos",
+    "label_pt": "CM 47 — ILY (polegar, indicador e mínimo estendidos)",
+    "ref_brito_46": "34",
+    "ref_pimenta_61": "42",
+    "ref_felipe_64": "45",
+    "ref_faria_79": "47",
+    "ref_signbank_ufsc": "CM_ILY",
+    "hamnosys_symbol": "hamfinger2,hampinky,hamthumboutmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        -0.10569,
+        -0.11491,
+        0.16574,
+        0.97373
+      ],
+      "rightThumbProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightThumbDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.08716,
+        0.99619
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.0,
+        0.0,
+        -0.08716,
+        0.99619
+      ],
+      "rightLittleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_48_V_DOBR",
+    "family": "dois_dedos",
+    "label_pt": "CM 48 — V dobrado em 90°",
+    "ref_brito_46": null,
+    "ref_pimenta_61": "43",
+    "ref_felipe_64": "46",
+    "ref_faria_79": "48",
+    "ref_signbank_ufsc": "CM_V_DOB",
+    "hamnosys_symbol": "hamfinger23spread,hamfingerbendmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.64034,
+        -0.05602,
+        0.06677,
+        0.76313
+      ],
+      "rightIndexIntermediate": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightIndexDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightMiddleProximal": [
+        0.64034,
+        0.05602,
+        -0.06677,
+        0.76313
+      ],
+      "rightMiddleIntermediate": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightMiddleDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_49_R_POL",
+    "family": "dois_dedos",
+    "label_pt": "CM 49 — R com polegar aberto",
+    "ref_brito_46": null,
+    "ref_pimenta_61": null,
+    "ref_felipe_64": "47",
+    "ref_faria_79": "49",
+    "ref_signbank_ufsc": "CM_R_POL",
+    "hamnosys_symbol": "hamfinger23,hamfingercrossmod,hamthumboutmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        -0.10569,
+        -0.11491,
+        0.16574,
+        0.97373
+      ],
+      "rightThumbProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightThumbDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexProximal": [
+        0.04351,
+        0.00304,
+        -0.06969,
+        0.99661
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.10427,
+        -0.00729,
+        0.06937,
+        0.9921
+      ],
+      "rightMiddleIntermediate": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_50_CHIFRES_CURV",
+    "family": "dois_dedos",
+    "label_pt": "CM 50 — Indicador e mínimo curvados",
+    "ref_brito_46": null,
+    "ref_pimenta_61": null,
+    "ref_felipe_64": null,
+    "ref_faria_79": "50",
+    "ref_signbank_ufsc": "CM_CHIFRES_CURV",
+    "hamnosys_symbol": "hamfinger2,hampinky,hamfingerhookmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightIndexIntermediate": [
+        0.60876,
+        0.0,
+        0.0,
+        0.79335
+      ],
+      "rightIndexDistal": [
+        0.5373,
+        0.0,
+        0.0,
+        0.84339
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightLittleIntermediate": [
+        0.60876,
+        0.0,
+        0.0,
+        0.79335
+      ],
+      "rightLittleDistal": [
+        0.5373,
+        0.0,
+        0.0,
+        0.84339
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_51_W",
+    "family": "tres_dedos",
+    "label_pt": "CM 51 — W / 6 (indicador, médio e anelar separados)",
+    "ref_brito_46": "35",
+    "ref_pimenta_61": "44",
+    "ref_felipe_64": "48",
+    "ref_faria_79": "51",
+    "ref_signbank_ufsc": "CM_W",
+    "hamnosys_symbol": "hamfinger2345,hampinky,hamthumbacrossmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.08716,
+        0.99619
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.0,
+        0.0,
+        -0.08716,
+        0.99619
+      ],
+      "rightRingIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_52_M",
+    "family": "tres_dedos",
+    "label_pt": "CM 52 — M (indicador, médio e anelar unidos)",
+    "ref_brito_46": "36",
+    "ref_pimenta_61": "45",
+    "ref_felipe_64": "49",
+    "ref_faria_79": "52",
+    "ref_signbank_ufsc": "CM_M",
+    "hamnosys_symbol": "hamfinger2345,hampinky,hamfingerbendmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.67559,
+        0.0,
+        0.0,
+        0.73728
+      ],
+      "rightIndexIntermediate": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightIndexDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightMiddleProximal": [
+        0.67559,
+        0.0,
+        0.0,
+        0.73728
+      ],
+      "rightMiddleIntermediate": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightMiddleDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightRingProximal": [
+        0.67559,
+        0.0,
+        0.0,
+        0.73728
+      ],
+      "rightRingIntermediate": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightRingDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_53_3_UNIDOS",
+    "family": "tres_dedos",
+    "label_pt": "CM 53 — Três dedos unidos estendidos",
+    "ref_brito_46": "37",
+    "ref_pimenta_61": "46",
+    "ref_felipe_64": "50",
+    "ref_faria_79": "53",
+    "ref_signbank_ufsc": "CM_3_UN",
+    "hamnosys_symbol": "hamfinger2345,hampinky",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_54_W_CURV",
+    "family": "tres_dedos",
+    "label_pt": "CM 54 — W curvado (três dedos em garra)",
+    "ref_brito_46": null,
+    "ref_pimenta_61": "47",
+    "ref_felipe_64": "51",
+    "ref_faria_79": "54",
+    "ref_signbank_ufsc": "CM_W_CURV",
+    "hamnosys_symbol": "hamfinger2345,hampinky,hamfingerhookmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.24133,
+        -0.01688,
+        0.06768,
+        0.96793
+      ],
+      "rightIndexIntermediate": [
+        0.51504,
+        0.0,
+        0.0,
+        0.85717
+      ],
+      "rightIndexDistal": [
+        0.42262,
+        0.0,
+        0.0,
+        0.90631
+      ],
+      "rightMiddleProximal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightMiddleIntermediate": [
+        0.51504,
+        0.0,
+        0.0,
+        0.85717
+      ],
+      "rightMiddleDistal": [
+        0.42262,
+        0.0,
+        0.0,
+        0.90631
+      ],
+      "rightRingProximal": [
+        0.24133,
+        0.01688,
+        -0.06768,
+        0.96793
+      ],
+      "rightRingIntermediate": [
+        0.51504,
+        0.0,
+        0.0,
+        0.85717
+      ],
+      "rightRingDistal": [
+        0.42262,
+        0.0,
+        0.0,
+        0.90631
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_55_W_POL",
+    "family": "tres_dedos",
+    "label_pt": "CM 55 — Três dedos separados com polegar aberto",
+    "ref_brito_46": null,
+    "ref_pimenta_61": "48",
+    "ref_felipe_64": "52",
+    "ref_faria_79": "55",
+    "ref_signbank_ufsc": "CM_W_POL",
+    "hamnosys_symbol": "hamfinger2345,hampinky,hamthumboutmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        -0.10569,
+        -0.11491,
+        0.16574,
+        0.97373
+      ],
+      "rightThumbProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightThumbDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.08716,
+        0.99619
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.0,
+        0.0,
+        -0.08716,
+        0.99619
+      ],
+      "rightRingIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_56_F",
+    "family": "tres_dedos",
+    "label_pt": "CM 56 — F (médio, anelar e mínimo estendidos; indicador toca polegar)",
+    "ref_brito_46": "38",
+    "ref_pimenta_61": "49",
+    "ref_felipe_64": "53",
+    "ref_faria_79": "56",
+    "ref_signbank_ufsc": "CM_F",
+    "hamnosys_symbol": "hampinch12,hamfinger2345",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.36752,
+        0.3811,
+        0.28637,
+        0.79855
+      ],
+      "rightThumbProximal": [
+        0.21644,
+        0.0,
+        0.0,
+        0.9763
+      ],
+      "rightThumbDistal": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightIndexProximal": [
+        0.40674,
+        0.0,
+        0.0,
+        0.91355
+      ],
+      "rightIndexIntermediate": [
+        0.35837,
+        0.0,
+        0.0,
+        0.93358
+      ],
+      "rightIndexDistal": [
+        0.27564,
+        0.0,
+        0.0,
+        0.96126
+      ],
+      "rightMiddleProximal": [
+        0.0,
+        0.0,
+        0.08716,
+        0.99619
+      ],
+      "rightMiddleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleProximal": [
+        0.0,
+        0.0,
+        -0.08716,
+        0.99619
+      ],
+      "rightLittleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_57_F_UNIDOS",
+    "family": "tres_dedos",
+    "label_pt": "CM 57 — F com 3 dedos unidos",
+    "ref_brito_46": "39",
+    "ref_pimenta_61": "50",
+    "ref_felipe_64": "54",
+    "ref_faria_79": "57",
+    "ref_signbank_ufsc": "CM_F_UN",
+    "hamnosys_symbol": "hampinch12,hamflathand",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.36752,
+        0.3811,
+        0.28637,
+        0.79855
+      ],
+      "rightThumbProximal": [
+        0.21644,
+        0.0,
+        0.0,
+        0.9763
+      ],
+      "rightThumbDistal": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightIndexProximal": [
+        0.40674,
+        0.0,
+        0.0,
+        0.91355
+      ],
+      "rightIndexIntermediate": [
+        0.35837,
+        0.0,
+        0.0,
+        0.93358
+      ],
+      "rightIndexDistal": [
+        0.27564,
+        0.0,
+        0.0,
+        0.96126
+      ],
+      "rightMiddleProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_58_7_LIBRAS",
+    "family": "tres_dedos",
+    "label_pt": "CM 58 — 7 (polegar e indicador unidos, demais fechados/estendidos)",
+    "ref_brito_46": null,
+    "ref_pimenta_61": "51",
+    "ref_felipe_64": "55",
+    "ref_faria_79": "58",
+    "ref_signbank_ufsc": "CM_7",
+    "hamnosys_symbol": "hampinch12,hamfingerbendmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.36752,
+        0.3811,
+        0.28637,
+        0.79855
+      ],
+      "rightThumbProximal": [
+        0.21644,
+        0.0,
+        0.0,
+        0.9763
+      ],
+      "rightThumbDistal": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightIndexProximal": [
+        0.5,
+        0.0,
+        0.0,
+        0.86603
+      ],
+      "rightIndexIntermediate": [
+        0.30071,
+        0.0,
+        0.0,
+        0.95372
+      ],
+      "rightIndexDistal": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_59_TRES_MED_ANE_MIN",
+    "family": "tres_dedos",
+    "label_pt": "CM 59 — Médio, anelar e mínimo estendidos (indicador fechado)",
+    "ref_brito_46": null,
+    "ref_pimenta_61": null,
+    "ref_felipe_64": "56",
+    "ref_faria_79": "59",
+    "ref_signbank_ufsc": "CM_3_ULT",
+    "hamnosys_symbol": "hamfinger2345,hamindexfinger",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightIndexIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightIndexDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightMiddleProximal": [
+        0.0,
+        0.0,
+        0.08716,
+        0.99619
+      ],
+      "rightMiddleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleProximal": [
+        0.0,
+        0.0,
+        -0.08716,
+        0.99619
+      ],
+      "rightLittleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_60_4_UNIDOS",
+    "family": "quatro_dedos",
+    "label_pt": "CM 60 — Quatro dedos unidos, polegar oposto",
+    "ref_brito_46": null,
+    "ref_pimenta_61": "52",
+    "ref_felipe_64": "57",
+    "ref_faria_79": "60",
+    "ref_signbank_ufsc": "CM_4_UN",
+    "hamnosys_symbol": "hamflathand,hamthumbopenmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.36752,
+        0.3811,
+        0.28637,
+        0.79855
+      ],
+      "rightThumbProximal": [
+        0.21644,
+        0.0,
+        0.0,
+        0.9763
+      ],
+      "rightThumbDistal": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_61_4_CURV",
+    "family": "quatro_dedos",
+    "label_pt": "CM 61 — Quatro dedos em garra, polegar aduzido",
+    "ref_brito_46": null,
+    "ref_pimenta_61": "53",
+    "ref_felipe_64": "58",
+    "ref_faria_79": "61",
+    "ref_signbank_ufsc": "CM_4_CURV",
+    "hamnosys_symbol": "hamfinger2345,hamfingerhookmod,hamthumbacrossmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.25819,
+        -0.01805,
+        0.06738,
+        0.96357
+      ],
+      "rightIndexIntermediate": [
+        0.51504,
+        0.0,
+        0.0,
+        0.85717
+      ],
+      "rightIndexDistal": [
+        0.42262,
+        0.0,
+        0.0,
+        0.90631
+      ],
+      "rightMiddleProximal": [
+        0.25878,
+        -0.00452,
+        0.01686,
+        0.96578
+      ],
+      "rightMiddleIntermediate": [
+        0.51504,
+        0.0,
+        0.0,
+        0.85717
+      ],
+      "rightMiddleDistal": [
+        0.42262,
+        0.0,
+        0.0,
+        0.90631
+      ],
+      "rightRingProximal": [
+        0.25873,
+        0.00678,
+        -0.02528,
+        0.96559
+      ],
+      "rightRingIntermediate": [
+        0.51504,
+        0.0,
+        0.0,
+        0.85717
+      ],
+      "rightRingDistal": [
+        0.42262,
+        0.0,
+        0.0,
+        0.90631
+      ],
+      "rightLittleProximal": [
+        0.25819,
+        0.01805,
+        -0.06738,
+        0.96357
+      ],
+      "rightLittleIntermediate": [
+        0.51504,
+        0.0,
+        0.0,
+        0.85717
+      ],
+      "rightLittleDistal": [
+        0.42262,
+        0.0,
+        0.0,
+        0.90631
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_62_4_DOBR",
+    "family": "quatro_dedos",
+    "label_pt": "CM 62 — Quatro dedos separados dobrados a 90°",
+    "ref_brito_46": null,
+    "ref_pimenta_61": null,
+    "ref_felipe_64": null,
+    "ref_faria_79": "62",
+    "ref_signbank_ufsc": "CM_4_DOB",
+    "hamnosys_symbol": "hamfinger2345,hamfingerbendmod,hamthumbacrossmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.64034,
+        -0.05602,
+        0.06677,
+        0.76313
+      ],
+      "rightIndexIntermediate": [
+        0.10453,
+        0.0,
+        0.0,
+        0.99452
+      ],
+      "rightIndexDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightMiddleProximal": [
+        0.64257,
+        -0.01683,
+        0.02005,
+        0.76578
+      ],
+      "rightMiddleIntermediate": [
+        0.10453,
+        0.0,
+        0.0,
+        0.99452
+      ],
+      "rightMiddleDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightRingProximal": [
+        0.64257,
+        0.01683,
+        -0.02005,
+        0.76578
+      ],
+      "rightRingIntermediate": [
+        0.10453,
+        0.0,
+        0.0,
+        0.99452
+      ],
+      "rightRingDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightLittleProximal": [
+        0.64034,
+        0.05602,
+        -0.06677,
+        0.76313
+      ],
+      "rightLittleIntermediate": [
+        0.10453,
+        0.0,
+        0.0,
+        0.99452
+      ],
+      "rightLittleDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_63_4_ESCALA",
+    "family": "quatro_dedos",
+    "label_pt": "CM 63 — Quatro dedos em degrau (flexão progressiva)",
+    "ref_brito_46": null,
+    "ref_pimenta_61": null,
+    "ref_felipe_64": null,
+    "ref_faria_79": "63",
+    "ref_signbank_ufsc": "CM_4_DEG",
+    "hamnosys_symbol": "hamfinger2345,hamfingercurvedmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.42512,
+        0.30887,
+        0.29395,
+        0.79841
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightIndexProximal": [
+        0.10439,
+        -0.00547,
+        0.05205,
+        0.99316
+      ],
+      "rightIndexIntermediate": [
+        0.13053,
+        0.0,
+        0.0,
+        0.99144
+      ],
+      "rightIndexDistal": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightMiddleProximal": [
+        0.20788,
+        -0.00363,
+        0.01707,
+        0.978
+      ],
+      "rightMiddleIntermediate": [
+        0.24192,
+        0.0,
+        0.0,
+        0.9703
+      ],
+      "rightMiddleDistal": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightRingProximal": [
+        0.32552,
+        0.00568,
+        -0.0165,
+        0.94537
+      ],
+      "rightRingIntermediate": [
+        0.35837,
+        0.0,
+        0.0,
+        0.93358
+      ],
+      "rightRingDistal": [
+        0.25882,
+        0.0,
+        0.0,
+        0.96593
+      ],
+      "rightLittleProximal": [
+        0.43777,
+        0.02294,
+        -0.04704,
+        0.89756
+      ],
+      "rightLittleIntermediate": [
+        0.46175,
+        0.0,
+        0.0,
+        0.88701
+      ],
+      "rightLittleDistal": [
+        0.34202,
+        0.0,
+        0.0,
+        0.93969
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_64_C",
+    "family": "curvada_garra",
+    "label_pt": "CM 64 — C (mão em C, dedos unidos curvados)",
+    "ref_brito_46": "40",
+    "ref_pimenta_61": "54",
+    "ref_felipe_64": "59",
+    "ref_faria_79": "64",
+    "ref_signbank_ufsc": "CM_C",
+    "hamnosys_symbol": "hamceeall",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.36752,
+        0.3811,
+        0.28637,
+        0.79855
+      ],
+      "rightThumbProximal": [
+        0.21644,
+        0.0,
+        0.0,
+        0.9763
+      ],
+      "rightThumbDistal": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightIndexProximal": [
+        0.30071,
+        0.0,
+        0.0,
+        0.95372
+      ],
+      "rightIndexIntermediate": [
+        0.42262,
+        0.0,
+        0.0,
+        0.90631
+      ],
+      "rightIndexDistal": [
+        0.34202,
+        0.0,
+        0.0,
+        0.93969
+      ],
+      "rightMiddleProximal": [
+        0.30071,
+        0.0,
+        0.0,
+        0.95372
+      ],
+      "rightMiddleIntermediate": [
+        0.42262,
+        0.0,
+        0.0,
+        0.90631
+      ],
+      "rightMiddleDistal": [
+        0.34202,
+        0.0,
+        0.0,
+        0.93969
+      ],
+      "rightRingProximal": [
+        0.30071,
+        0.0,
+        0.0,
+        0.95372
+      ],
+      "rightRingIntermediate": [
+        0.42262,
+        0.0,
+        0.0,
+        0.90631
+      ],
+      "rightRingDistal": [
+        0.34202,
+        0.0,
+        0.0,
+        0.93969
+      ],
+      "rightLittleProximal": [
+        0.30071,
+        0.0,
+        0.0,
+        0.95372
+      ],
+      "rightLittleIntermediate": [
+        0.42262,
+        0.0,
+        0.0,
+        0.90631
+      ],
+      "rightLittleDistal": [
+        0.34202,
+        0.0,
+        0.0,
+        0.93969
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_65_C_ABERTA",
+    "family": "curvada_garra",
+    "label_pt": "CM 65 — C aberta (garra de 5 dedos separados)",
+    "ref_brito_46": "41",
+    "ref_pimenta_61": "55",
+    "ref_felipe_64": "60",
+    "ref_faria_79": "65",
+    "ref_signbank_ufsc": "CM_5_GARRA",
+    "hamnosys_symbol": "hamceeall,hamfinger2345",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.294,
+        0.32769,
+        0.23743,
+        0.86592
+      ],
+      "rightThumbProximal": [
+        0.21644,
+        0.0,
+        0.0,
+        0.9763
+      ],
+      "rightThumbDistal": [
+        0.25882,
+        0.0,
+        0.0,
+        0.96593
+      ],
+      "rightIndexProximal": [
+        0.29956,
+        -0.02621,
+        0.08312,
+        0.95009
+      ],
+      "rightIndexIntermediate": [
+        0.48481,
+        0.0,
+        0.0,
+        0.87462
+      ],
+      "rightIndexDistal": [
+        0.40674,
+        0.0,
+        0.0,
+        0.91355
+      ],
+      "rightMiddleProximal": [
+        0.3006,
+        -0.00787,
+        0.02497,
+        0.95339
+      ],
+      "rightMiddleIntermediate": [
+        0.48481,
+        0.0,
+        0.0,
+        0.87462
+      ],
+      "rightMiddleDistal": [
+        0.40674,
+        0.0,
+        0.0,
+        0.91355
+      ],
+      "rightRingProximal": [
+        0.30052,
+        0.01049,
+        -0.03328,
+        0.95314
+      ],
+      "rightRingIntermediate": [
+        0.48481,
+        0.0,
+        0.0,
+        0.87462
+      ],
+      "rightRingDistal": [
+        0.40674,
+        0.0,
+        0.0,
+        0.91355
+      ],
+      "rightLittleProximal": [
+        0.29956,
+        0.02621,
+        -0.08312,
+        0.95009
+      ],
+      "rightLittleIntermediate": [
+        0.48481,
+        0.0,
+        0.0,
+        0.87462
+      ],
+      "rightLittleDistal": [
+        0.40674,
+        0.0,
+        0.0,
+        0.91355
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_66_C_PEQ",
+    "family": "curvada_garra",
+    "label_pt": "CM 66 — C pequena (apenas indicador e polegar em C)",
+    "ref_brito_46": "42",
+    "ref_pimenta_61": "56",
+    "ref_felipe_64": "61",
+    "ref_faria_79": "66",
+    "ref_signbank_ufsc": "CM_C_PEQ",
+    "hamnosys_symbol": "hamcee12",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.36752,
+        0.3811,
+        0.28637,
+        0.79855
+      ],
+      "rightThumbProximal": [
+        0.21644,
+        0.0,
+        0.0,
+        0.9763
+      ],
+      "rightThumbDistal": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightIndexProximal": [
+        0.30071,
+        0.0,
+        0.0,
+        0.95372
+      ],
+      "rightIndexIntermediate": [
+        0.42262,
+        0.0,
+        0.0,
+        0.90631
+      ],
+      "rightIndexDistal": [
+        0.34202,
+        0.0,
+        0.0,
+        0.93969
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_67_C_DUP",
+    "family": "curvada_garra",
+    "label_pt": "CM 67 — C com indicador e médio curvados",
+    "ref_brito_46": null,
+    "ref_pimenta_61": "57",
+    "ref_felipe_64": "62",
+    "ref_faria_79": "67",
+    "ref_signbank_ufsc": "CM_C_2",
+    "hamnosys_symbol": "hamcee12,hamfinger23",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.36752,
+        0.3811,
+        0.28637,
+        0.79855
+      ],
+      "rightThumbProximal": [
+        0.21644,
+        0.0,
+        0.0,
+        0.9763
+      ],
+      "rightThumbDistal": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightIndexProximal": [
+        0.30071,
+        0.0,
+        0.0,
+        0.95372
+      ],
+      "rightIndexIntermediate": [
+        0.42262,
+        0.0,
+        0.0,
+        0.90631
+      ],
+      "rightIndexDistal": [
+        0.34202,
+        0.0,
+        0.0,
+        0.93969
+      ],
+      "rightMiddleProximal": [
+        0.30071,
+        0.0,
+        0.0,
+        0.95372
+      ],
+      "rightMiddleIntermediate": [
+        0.42262,
+        0.0,
+        0.0,
+        0.90631
+      ],
+      "rightMiddleDistal": [
+        0.34202,
+        0.0,
+        0.0,
+        0.93969
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_68_C_ABERTA_AMPLA",
+    "family": "curvada_garra",
+    "label_pt": "CM 68 — C ampla (curvatura suave)",
+    "ref_brito_46": null,
+    "ref_pimenta_61": null,
+    "ref_felipe_64": null,
+    "ref_faria_79": "68",
+    "ref_signbank_ufsc": "CM_C_AMPLA",
+    "hamnosys_symbol": "hamceeopen",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.22962,
+        0.30355,
+        0.20876,
+        0.90086
+      ],
+      "rightThumbProximal": [
+        0.10453,
+        0.0,
+        0.0,
+        0.99452
+      ],
+      "rightThumbDistal": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightIndexProximal": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightIndexIntermediate": [
+        0.25882,
+        0.0,
+        0.0,
+        0.96593
+      ],
+      "rightIndexDistal": [
+        0.19081,
+        0.0,
+        0.0,
+        0.98163
+      ],
+      "rightMiddleProximal": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightMiddleIntermediate": [
+        0.25882,
+        0.0,
+        0.0,
+        0.96593
+      ],
+      "rightMiddleDistal": [
+        0.19081,
+        0.0,
+        0.0,
+        0.98163
+      ],
+      "rightRingProximal": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightRingIntermediate": [
+        0.25882,
+        0.0,
+        0.0,
+        0.96593
+      ],
+      "rightRingDistal": [
+        0.19081,
+        0.0,
+        0.0,
+        0.98163
+      ],
+      "rightLittleProximal": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightLittleIntermediate": [
+        0.25882,
+        0.0,
+        0.0,
+        0.96593
+      ],
+      "rightLittleDistal": [
+        0.19081,
+        0.0,
+        0.0,
+        0.98163
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_69_GARRA_FECH",
+    "family": "curvada_garra",
+    "label_pt": "CM 69 — Garra tensionada (articulações distais flexionadas)",
+    "ref_brito_46": null,
+    "ref_pimenta_61": null,
+    "ref_felipe_64": null,
+    "ref_faria_79": "69",
+    "ref_signbank_ufsc": "CM_GARRA_T",
+    "hamnosys_symbol": "hamfinger2345,hamfingerhookmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.24981,
+        0.25767,
+        0.20994,
+        0.90947
+      ],
+      "rightThumbProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightThumbDistal": [
+        0.38268,
+        0.0,
+        0.0,
+        0.92388
+      ],
+      "rightIndexProximal": [
+        0.13021,
+        -0.00911,
+        0.06916,
+        0.98903
+      ],
+      "rightIndexIntermediate": [
+        0.58779,
+        0.0,
+        0.0,
+        0.80902
+      ],
+      "rightIndexDistal": [
+        0.55919,
+        0.0,
+        0.0,
+        0.82904
+      ],
+      "rightMiddleProximal": [
+        0.13051,
+        -0.00228,
+        0.0173,
+        0.99129
+      ],
+      "rightMiddleIntermediate": [
+        0.58779,
+        0.0,
+        0.0,
+        0.80902
+      ],
+      "rightMiddleDistal": [
+        0.55919,
+        0.0,
+        0.0,
+        0.82904
+      ],
+      "rightRingProximal": [
+        0.13048,
+        0.00342,
+        -0.02595,
+        0.99111
+      ],
+      "rightRingIntermediate": [
+        0.58779,
+        0.0,
+        0.0,
+        0.80902
+      ],
+      "rightRingDistal": [
+        0.55919,
+        0.0,
+        0.0,
+        0.82904
+      ],
+      "rightLittleProximal": [
+        0.13021,
+        0.00911,
+        -0.06916,
+        0.98903
+      ],
+      "rightLittleIntermediate": [
+        0.58779,
+        0.0,
+        0.0,
+        0.80902
+      ],
+      "rightLittleDistal": [
+        0.55919,
+        0.0,
+        0.0,
+        0.82904
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_70_C_MEDIO",
+    "family": "curvada_garra",
+    "label_pt": "CM 70 — C com médio destacado",
+    "ref_brito_46": null,
+    "ref_pimenta_61": null,
+    "ref_felipe_64": null,
+    "ref_faria_79": "70",
+    "ref_signbank_ufsc": "CM_C_MED",
+    "hamnosys_symbol": "hamceeall,hammiddlefinger",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.36752,
+        0.3811,
+        0.28637,
+        0.79855
+      ],
+      "rightThumbProximal": [
+        0.21644,
+        0.0,
+        0.0,
+        0.9763
+      ],
+      "rightThumbDistal": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightIndexProximal": [
+        0.24177,
+        -0.00844,
+        0.03386,
+        0.9697
+      ],
+      "rightIndexIntermediate": [
+        0.34202,
+        0.0,
+        0.0,
+        0.93969
+      ],
+      "rightIndexDistal": [
+        0.25882,
+        0.0,
+        0.0,
+        0.96593
+      ],
+      "rightMiddleProximal": [
+        0.40674,
+        0.0,
+        0.0,
+        0.91355
+      ],
+      "rightMiddleIntermediate": [
+        0.5,
+        0.0,
+        0.0,
+        0.86603
+      ],
+      "rightMiddleDistal": [
+        0.40674,
+        0.0,
+        0.0,
+        0.91355
+      ],
+      "rightRingProximal": [
+        0.24177,
+        0.00844,
+        -0.03386,
+        0.9697
+      ],
+      "rightRingIntermediate": [
+        0.34202,
+        0.0,
+        0.0,
+        0.93969
+      ],
+      "rightRingDistal": [
+        0.25882,
+        0.0,
+        0.0,
+        0.96593
+      ],
+      "rightLittleProximal": [
+        0.24159,
+        0.01266,
+        -0.05078,
+        0.96897
+      ],
+      "rightLittleIntermediate": [
+        0.34202,
+        0.0,
+        0.0,
+        0.93969
+      ],
+      "rightLittleDistal": [
+        0.25882,
+        0.0,
+        0.0,
+        0.96593
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_71_C_CEDILHA",
+    "family": "curvada_garra",
+    "label_pt": "CM 71 — Ç (base C para micro-animação tremida)",
+    "ref_brito_46": null,
+    "ref_pimenta_61": null,
+    "ref_felipe_64": null,
+    "ref_faria_79": "71",
+    "ref_signbank_ufsc": "CM_CEDILHA",
+    "hamnosys_symbol": "hamceeall",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.36752,
+        0.3811,
+        0.28637,
+        0.79855
+      ],
+      "rightThumbProximal": [
+        0.21644,
+        0.0,
+        0.0,
+        0.9763
+      ],
+      "rightThumbDistal": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightIndexProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightIndexIntermediate": [
+        0.43837,
+        0.0,
+        0.0,
+        0.89879
+      ],
+      "rightIndexDistal": [
+        0.35837,
+        0.0,
+        0.0,
+        0.93358
+      ],
+      "rightMiddleProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightMiddleIntermediate": [
+        0.43837,
+        0.0,
+        0.0,
+        0.89879
+      ],
+      "rightMiddleDistal": [
+        0.35837,
+        0.0,
+        0.0,
+        0.93358
+      ],
+      "rightRingProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightRingIntermediate": [
+        0.43837,
+        0.0,
+        0.0,
+        0.89879
+      ],
+      "rightRingDistal": [
+        0.35837,
+        0.0,
+        0.0,
+        0.93358
+      ],
+      "rightLittleProximal": [
+        0.32557,
+        0.0,
+        0.0,
+        0.94552
+      ],
+      "rightLittleIntermediate": [
+        0.43837,
+        0.0,
+        0.0,
+        0.89879
+      ],
+      "rightLittleDistal": [
+        0.35837,
+        0.0,
+        0.0,
+        0.93358
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_72_O",
+    "family": "pinca_anel",
+    "label_pt": "CM 72 — O (todos os dedos tocam o polegar em anel)",
+    "ref_brito_46": "43",
+    "ref_pimenta_61": "58",
+    "ref_felipe_64": "63",
+    "ref_faria_79": "72",
+    "ref_signbank_ufsc": "CM_O",
+    "hamnosys_symbol": "hampinchall",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.36752,
+        0.3811,
+        0.28637,
+        0.79855
+      ],
+      "rightThumbProximal": [
+        0.21644,
+        0.0,
+        0.0,
+        0.9763
+      ],
+      "rightThumbDistal": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightIndexProximal": [
+        0.40674,
+        0.0,
+        0.0,
+        0.91355
+      ],
+      "rightIndexIntermediate": [
+        0.35837,
+        0.0,
+        0.0,
+        0.93358
+      ],
+      "rightIndexDistal": [
+        0.27564,
+        0.0,
+        0.0,
+        0.96126
+      ],
+      "rightMiddleProximal": [
+        0.40674,
+        0.0,
+        0.0,
+        0.91355
+      ],
+      "rightMiddleIntermediate": [
+        0.35837,
+        0.0,
+        0.0,
+        0.93358
+      ],
+      "rightMiddleDistal": [
+        0.27564,
+        0.0,
+        0.0,
+        0.96126
+      ],
+      "rightRingProximal": [
+        0.40674,
+        0.0,
+        0.0,
+        0.91355
+      ],
+      "rightRingIntermediate": [
+        0.35837,
+        0.0,
+        0.0,
+        0.93358
+      ],
+      "rightRingDistal": [
+        0.27564,
+        0.0,
+        0.0,
+        0.96126
+      ],
+      "rightLittleProximal": [
+        0.40674,
+        0.0,
+        0.0,
+        0.91355
+      ],
+      "rightLittleIntermediate": [
+        0.35837,
+        0.0,
+        0.0,
+        0.93358
+      ],
+      "rightLittleDistal": [
+        0.27564,
+        0.0,
+        0.0,
+        0.96126
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_73_O_PEQ",
+    "family": "pinca_anel",
+    "label_pt": "CM 73 — Pinça pequena (indicador e polegar unidos)",
+    "ref_brito_46": "44",
+    "ref_pimenta_61": "59",
+    "ref_felipe_64": "64",
+    "ref_faria_79": "73",
+    "ref_signbank_ufsc": "CM_PINCA_1",
+    "hamnosys_symbol": "hampinch12",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.36752,
+        0.3811,
+        0.28637,
+        0.79855
+      ],
+      "rightThumbProximal": [
+        0.21644,
+        0.0,
+        0.0,
+        0.9763
+      ],
+      "rightThumbDistal": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightIndexProximal": [
+        0.40674,
+        0.0,
+        0.0,
+        0.91355
+      ],
+      "rightIndexIntermediate": [
+        0.35837,
+        0.0,
+        0.0,
+        0.93358
+      ],
+      "rightIndexDistal": [
+        0.27564,
+        0.0,
+        0.0,
+        0.96126
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_74_O_BICO",
+    "family": "pinca_anel",
+    "label_pt": "CM 74 — Bico de pato (dedos estendidos juntos tocando polegar)",
+    "ref_brito_46": "45",
+    "ref_pimenta_61": "60",
+    "ref_felipe_64": null,
+    "ref_faria_79": "74",
+    "ref_signbank_ufsc": "CM_BICO",
+    "hamnosys_symbol": "hampinchall,hamfingerstraightmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.40364,
+        0.33139,
+        0.29072,
+        0.80171
+      ],
+      "rightThumbProximal": [
+        0.10453,
+        0.0,
+        0.0,
+        0.99452
+      ],
+      "rightThumbDistal": [
+        0.06976,
+        0.0,
+        0.0,
+        0.99756
+      ],
+      "rightIndexProximal": [
+        0.58779,
+        0.0,
+        0.0,
+        0.80902
+      ],
+      "rightIndexIntermediate": [
+        0.10453,
+        0.0,
+        0.0,
+        0.99452
+      ],
+      "rightIndexDistal": [
+        0.06976,
+        0.0,
+        0.0,
+        0.99756
+      ],
+      "rightMiddleProximal": [
+        0.58779,
+        0.0,
+        0.0,
+        0.80902
+      ],
+      "rightMiddleIntermediate": [
+        0.10453,
+        0.0,
+        0.0,
+        0.99452
+      ],
+      "rightMiddleDistal": [
+        0.06976,
+        0.0,
+        0.0,
+        0.99756
+      ],
+      "rightRingProximal": [
+        0.58779,
+        0.0,
+        0.0,
+        0.80902
+      ],
+      "rightRingIntermediate": [
+        0.10453,
+        0.0,
+        0.0,
+        0.99452
+      ],
+      "rightRingDistal": [
+        0.06976,
+        0.0,
+        0.0,
+        0.99756
+      ],
+      "rightLittleProximal": [
+        0.58779,
+        0.0,
+        0.0,
+        0.80902
+      ],
+      "rightLittleIntermediate": [
+        0.10453,
+        0.0,
+        0.0,
+        0.99452
+      ],
+      "rightLittleDistal": [
+        0.06976,
+        0.0,
+        0.0,
+        0.99756
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_75_O_2_BICO",
+    "family": "pinca_anel",
+    "label_pt": "CM 75 — Pinça achatada (indicador estendido toca polegar)",
+    "ref_brito_46": "46",
+    "ref_pimenta_61": "61",
+    "ref_felipe_64": null,
+    "ref_faria_79": "75",
+    "ref_signbank_ufsc": "CM_BICO_2",
+    "hamnosys_symbol": "hampinch12,hamfingerstraightmod",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.38276,
+        0.32383,
+        0.27738,
+        0.81957
+      ],
+      "rightThumbProximal": [
+        0.08716,
+        0.0,
+        0.0,
+        0.99619
+      ],
+      "rightThumbDistal": [
+        0.04362,
+        0.0,
+        0.0,
+        0.99905
+      ],
+      "rightIndexProximal": [
+        0.55919,
+        0.0,
+        0.0,
+        0.82904
+      ],
+      "rightIndexIntermediate": [
+        0.10453,
+        0.0,
+        0.0,
+        0.99452
+      ],
+      "rightIndexDistal": [
+        0.06976,
+        0.0,
+        0.0,
+        0.99756
+      ],
+      "rightMiddleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightMiddleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightMiddleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_76_PINCA_MED",
+    "family": "pinca_anel",
+    "label_pt": "CM 76 — Pinça com dedo médio (polegar toca médio)",
+    "ref_brito_46": null,
+    "ref_pimenta_61": null,
+    "ref_felipe_64": null,
+    "ref_faria_79": "76",
+    "ref_signbank_ufsc": "CM_PINCA_MED",
+    "hamnosys_symbol": "hampinch12,hammiddlefinger",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.36752,
+        0.3811,
+        0.28637,
+        0.79855
+      ],
+      "rightThumbProximal": [
+        0.21644,
+        0.0,
+        0.0,
+        0.9763
+      ],
+      "rightThumbDistal": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.40674,
+        0.0,
+        0.0,
+        0.91355
+      ],
+      "rightMiddleIntermediate": [
+        0.35837,
+        0.0,
+        0.0,
+        0.93358
+      ],
+      "rightMiddleDistal": [
+        0.27564,
+        0.0,
+        0.0,
+        0.96126
+      ],
+      "rightRingProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_77_PINCA_ANE",
+    "family": "pinca_anel",
+    "label_pt": "CM 77 — Pinça com dedo anelar",
+    "ref_brito_46": null,
+    "ref_pimenta_61": null,
+    "ref_felipe_64": null,
+    "ref_faria_79": "77",
+    "ref_signbank_ufsc": "CM_PINCA_ANE",
+    "hamnosys_symbol": "hampinch12,hamringfinger",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.36752,
+        0.3811,
+        0.28637,
+        0.79855
+      ],
+      "rightThumbProximal": [
+        0.21644,
+        0.0,
+        0.0,
+        0.9763
+      ],
+      "rightThumbDistal": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.40674,
+        0.0,
+        0.0,
+        0.91355
+      ],
+      "rightRingIntermediate": [
+        0.35837,
+        0.0,
+        0.0,
+        0.93358
+      ],
+      "rightRingDistal": [
+        0.27564,
+        0.0,
+        0.0,
+        0.96126
+      ],
+      "rightLittleProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_78_PINCA_MIN",
+    "family": "pinca_anel",
+    "label_pt": "CM 78 — Pinça com dedo mínimo",
+    "ref_brito_46": null,
+    "ref_pimenta_61": null,
+    "ref_felipe_64": null,
+    "ref_faria_79": "78",
+    "ref_signbank_ufsc": "CM_PINCA_MIN",
+    "hamnosys_symbol": "hampinch12,hampinky",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.36752,
+        0.3811,
+        0.28637,
+        0.79855
+      ],
+      "rightThumbProximal": [
+        0.21644,
+        0.0,
+        0.0,
+        0.9763
+      ],
+      "rightThumbDistal": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightIndexProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightIndexDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightMiddleDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingProximal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingIntermediate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightRingDistal": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rightLittleProximal": [
+        0.40674,
+        0.0,
+        0.0,
+        0.91355
+      ],
+      "rightLittleIntermediate": [
+        0.35837,
+        0.0,
+        0.0,
+        0.93358
+      ],
+      "rightLittleDistal": [
+        0.27564,
+        0.0,
+        0.0,
+        0.96126
+      ]
+    },
+    "thumbnail_url": null
+  },
+  {
+    "code": "CM_79_PINCA_DUP",
+    "family": "pinca_anel",
+    "label_pt": "CM 79 — Pinça dupla (indicador e médio tocam polegar)",
+    "ref_brito_46": null,
+    "ref_pimenta_61": null,
+    "ref_felipe_64": null,
+    "ref_faria_79": "79",
+    "ref_signbank_ufsc": "CM_PINCA_2",
+    "hamnosys_symbol": "hampinch12,hamfinger23",
+    "pose_json": {
+      "rightThumbMetacarpal": [
+        0.36752,
+        0.3811,
+        0.28637,
+        0.79855
+      ],
+      "rightThumbProximal": [
+        0.21644,
+        0.0,
+        0.0,
+        0.9763
+      ],
+      "rightThumbDistal": [
+        0.17365,
+        0.0,
+        0.0,
+        0.98481
+      ],
+      "rightIndexProximal": [
+        0.40674,
+        0.0,
+        0.0,
+        0.91355
+      ],
+      "rightIndexIntermediate": [
+        0.35837,
+        0.0,
+        0.0,
+        0.93358
+      ],
+      "rightIndexDistal": [
+        0.27564,
+        0.0,
+        0.0,
+        0.96126
+      ],
+      "rightMiddleProximal": [
+        0.40674,
+        0.0,
+        0.0,
+        0.91355
+      ],
+      "rightMiddleIntermediate": [
+        0.35837,
+        0.0,
+        0.0,
+        0.93358
+      ],
+      "rightMiddleDistal": [
+        0.27564,
+        0.0,
+        0.0,
+        0.96126
+      ],
+      "rightRingProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightRingIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightRingDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ],
+      "rightLittleProximal": [
+        0.69466,
+        0.0,
+        0.0,
+        0.71934
+      ],
+      "rightLittleIntermediate": [
+        0.73728,
+        0.0,
+        0.0,
+        0.67559
+      ],
+      "rightLittleDistal": [
+        0.57358,
+        0.0,
+        0.0,
+        0.81915
+      ]
+    },
+    "thumbnail_url": null
+  }
+]

@@ -11,6 +11,7 @@ from app.db.models import (
     SignPoseEmbedding,
     SignVariant,
 )
+from app.db.seed_handshapes import seed_handshapes
 
 pytestmark = pytest.mark.integration
 
@@ -164,7 +165,7 @@ async def test_handshapes_api_end_to_end(
         [
             Handshape(
                 code="CM_INT_01_A",
-                family="punho_fechado",
+                family="test_family_a",
                 label_pt="Configuração A",
                 ref_faria_79="01",
                 hamnosys_symbol="hamfist",
@@ -172,7 +173,7 @@ async def test_handshapes_api_end_to_end(
             ),
             Handshape(
                 code="CM_INT_02_B",
-                family="dedos_estendidos",
+                family="test_family_b",
                 label_pt="Configuração B",
                 ref_faria_79="02",
                 hamnosys_symbol="hamflathand",
@@ -184,9 +185,9 @@ async def test_handshapes_api_end_to_end(
 
     resp_all = await api_client.get("/api/v1/handshapes")
     assert resp_all.status_code == 200
-    assert resp_all.json()["total"] == 2
+    assert resp_all.json()["total"] >= 2
 
-    resp_filtered = await api_client.get("/api/v1/handshapes", params={"family": "punho_fechado"})
+    resp_filtered = await api_client.get("/api/v1/handshapes", params={"family": "test_family_a"})
     assert resp_filtered.status_code == 200
     filtered = resp_filtered.json()
     assert filtered["total"] == 1
@@ -198,3 +199,23 @@ async def test_handshapes_api_end_to_end(
 
     resp_missing = await api_client.get("/api/v1/handshapes/CM_MISSING")
     assert resp_missing.status_code == 404
+
+
+@pytest.mark.asyncio
+async def test_seed_79_handshapes_is_idempotent(
+    db_session: AsyncSession,
+    api_client: httpx.AsyncClient,
+) -> None:
+    first_count = await seed_handshapes(db_session)
+    second_count = await seed_handshapes(db_session)
+
+    assert first_count == 79
+    assert second_count == 79
+
+    resp = await api_client.get("/api/v1/handshapes", params={"limit": 100})
+    assert resp.status_code == 200
+    payload = resp.json()
+    assert payload["total"] >= 79
+    codes = {item["code"] for item in payload["items"]}
+    assert "CM_01_A" in codes
+    assert "CM_79_PINCA_DUP" in codes
