@@ -1,4 +1,4 @@
-.PHONY: infra-up infra-down db-migrate db-downgrade dev-web dev-api lint-web lint-api test-api check
+.PHONY: infra-up infra-down db-migrate db-downgrade dev-web dev-api lint-web lint-api test-api test-api-integration test-api-all check
 
 infra-up:
 	docker compose up -d
@@ -26,6 +26,14 @@ lint-api:
 	uv run --directory apps/api mypy app
 
 test-api:
+	uv run --directory apps/api pytest -m "not integration"
+
+test-api-integration:
+	uv run --directory apps/api alembic upgrade head
+	uv run --directory apps/api pytest -m integration
+
+test-api-all:
+	uv run --directory apps/api alembic upgrade head
 	uv run --directory apps/api pytest
 
 check: lint-web lint-api test-api

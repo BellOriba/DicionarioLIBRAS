@@ -17,12 +17,34 @@ jobs:
       - run: bun run check
 
   api:
-    name: API (uv / Ruff / Mypy / Pytest)
+    name: API (uv / Ruff / Mypy / Pytest + PostgreSQL 17)
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: libras
+          POSTGRES_PASSWORD: libras
+          POSTGRES_DB: libras_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U libras -d libras_db"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql+asyncpg://libras:libras@localhost:5432/libras_db
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
       - run: uv sync --directory apps/api --frozen
       - run: uv run --directory apps/api ruff check .
       - run: uv run --directory apps/api mypy app
-      - run: uv run --directory apps/api pytest
+      - name: Verify Alembic migration roundtrip
+        run: |
+          uv run --directory apps/api alembic upgrade head
+          uv run --directory apps/api alembic downgrade base
+          uv run --directory apps/api alembic upgrade head
+      - name: Run unit and PostgreSQL integration tests
+        run: uv run --directory apps/api pytest
