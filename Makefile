@@ -1,10 +1,16 @@
-.PHONY: infra-up infra-down dev-web dev-api lint-web lint-api test-api check
+.PHONY: infra-up infra-down db-migrate db-downgrade dev-web dev-api lint-web lint-api test-api check
 
 infra-up:
 	docker compose up -d
 
 infra-down:
 	docker compose down
+
+db-migrate:
+	uv run --directory apps/api alembic upgrade head
+
+db-downgrade:
+	uv run --directory apps/api alembic downgrade -1
 
 dev-web:
 	bun run dev:web
