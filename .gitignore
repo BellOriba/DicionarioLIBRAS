@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.uv-cache/
+
+# Build & Cache
+.next/
+out/
+dist/
+build/
+.turbo/
+.cache/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Generated Media & Large Local Assets
+*.apkg
+*.mp4
+*.webm
+*.jsonl
+*.jsonl.gz
+!assets/avatar/.gitkeep
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
