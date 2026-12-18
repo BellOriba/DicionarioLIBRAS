@@ -18,6 +18,9 @@ db-seed-handshapes:
 db-seed-signs:
 	uv run --directory apps/api python -m app.db.seed_sample_signs
 
+enrich-ptwiktionary:
+	uv run --directory apps/api python ../../pipelines/lexical-enrichment/ingest_ptwiktionary.py $(FILE) $(if $(LIMIT),--limit $(LIMIT),)
+
 dev-web:
 	bun run dev:web
 

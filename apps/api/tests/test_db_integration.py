@@ -1,3 +1,7 @@
+import gzip
+import json
+from pathlib import Path
+
 import httpx
 import pytest
 from sqlalchemy import select, text
@@ -8,11 +12,13 @@ from app.db.models import (
     Concept,
     ConceptLemma,
     Handshape,
+    PtIrregularForm,
     SignPoseEmbedding,
     SignVariant,
 )
 from app.db.seed_handshapes import seed_handshapes
 from app.db.seed_sample_signs import seed_sample_signs
+from app.services.lexical_enrichment import ingest_ptwiktionary_stream
 
 pytestmark = pytest.mark.integration
 
@@ -270,3 +276,57 @@ async def test_dictionary_search_polysemy_irregulars_reverse_and_minimal_pairs(
     detail = resp_detail.json()
     assert "<sigml>" in detail["sigml_xml"]
     assert len(detail["minimal_pairs"]) >= 1
+
+
+@pytest.mark.asyncio
+async def test_streaming_ptwiktionary_ingest_into_postgres(
+    db_session: AsyncSession,
+    tmp_path: Path,
+) -> None:
+    dump_path = tmp_path / "ptwiktionary_sample.jsonl.gz"
+    sample_entry = {
+        "lang_code": "pt",
+        "word": "fazer",
+        "pos": "verb",
+        "synonyms": [{"word": "realizar"}],
+        "forms": [
+            {"form": "fazemos", "tags": ["present"]},
+            {"form": "fiz", "tags": ["preterite"]},
+            {"form": "fez", "tags": ["preterite"]},
+            {"form": "conjugação", "tags": ["table-tags"]},
+        ],
+        "senses": [
+            {"glosses": ["Forma obsoleta"], "tags": ["obsolete"]},
+            {
+                "glosses": ["Executar ou construir algo."],
+                "tags": ["Brazil"],
+                "synonyms": [{"word": "executar"}],
+            },
+        ],
+    }
+    with gzip.open(dump_path, "wt", encoding="utf-8") as fh:
+        fh.write(json.dumps(sample_entry, ensure_ascii=False) + "\n")
+
+    stats = await ingest_ptwiktionary_stream(db_session, dump_path)
+    assert stats.lines_read == 1
+    assert stats.entries_accepted == 1
+    assert stats.concepts_upserted == 1
+
+    concept = (
+        await db_session.execute(select(Concept).where(Concept.gloss == "FAZER_S1"))
+    ).scalar_one()
+    assert concept.lexical_source == "ptwiktionary_kaikki"
+    assert concept.lexical_license == "CC-BY-SA-4.0"
+
+    irregs = set(
+        (
+            await db_session.execute(
+                select(PtIrregularForm.inflected_form).where(PtIrregularForm.lemma_pt == "fazer")
+            )
+        )
+        .scalars()
+        .all()
+    )
+    assert "fiz" in irregs
+    assert "fez" in irregs
+    assert "fazemos" not in irregs
