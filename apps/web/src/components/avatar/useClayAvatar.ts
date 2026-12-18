@@ -37,13 +37,17 @@ export function useClayAvatar(url: string): ClayAvatarInstance {
     const submeshes: Partial<Record<AvatarSubmeshName, THREE.Mesh>> = {};
     clonedScene.traverse((node) => {
       if (node instanceof THREE.Mesh) {
+        if (node.morphTargetInfluences) {
+          node.morphTargetInfluences.fill(0);
+        }
+        const canonical = node.name.startsWith("mesh_") ? node.name.slice(5) : node.name;
         if (
-          node.name === "head" ||
-          node.name === "torso" ||
-          node.name === "leftHand" ||
-          node.name === "rightHand"
+          canonical === "head" ||
+          canonical === "torso" ||
+          canonical === "leftHand" ||
+          canonical === "rightHand"
         ) {
-          submeshes[node.name] = node;
+          submeshes[canonical] = node;
         }
       }
     });

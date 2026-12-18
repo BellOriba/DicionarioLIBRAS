@@ -1,16 +1,24 @@
 "use client";
 
 import {
+  type ArkitBlendshapeWeights,
   CAMERA_PRESETS,
   type CameraPresetKey,
+  DEMO_SIGNS,
   type DemoSignId,
   type DemoSignPose,
+  type HandPoseMap,
 } from "@libras/avatar-engine";
 import { Grid, OrbitControls, PerspectiveCamera, View } from "@react-three/drei";
 import { useThree } from "@react-three/fiber";
-import { type ComponentRef, type RefObject, useEffect, useRef } from "react";
+import { type ComponentRef, type RefObject, Suspense, useEffect, useRef } from "react";
 import * as THREE from "three";
+import { ClayAvatarModel } from "./ClayAvatarModel";
 import { ProceduralClayAvatar } from "./ProceduralClayAvatar";
+import { preloadClayAvatar } from "./useClayAvatar";
+
+const DEFAULT_AVATAR_URL = "/avatar/avatar_clay_v1.glb";
+preloadClayAvatar(DEFAULT_AVATAR_URL);
 
 type OrbitControlsHandle = ComponentRef<typeof OrbitControls>;
 
@@ -47,6 +55,9 @@ function CameraRig({ preset, mirrored, controlsRef }: CameraRigProps) {
 export interface AvatarViewportProps {
   signId: DemoSignId;
   customSampler?: ((timeSec: number) => DemoSignPose) | undefined;
+  handPose?: HandPoseMap | undefined;
+  blendshapes?: ArkitBlendshapeWeights | undefined;
+  useGlbAvatar?: boolean;
   timeRef: RefObject<number>;
   cameraPreset: CameraPresetKey;
   mirrored: boolean;
@@ -64,6 +75,9 @@ export interface AvatarViewportProps {
 export function AvatarViewport({
   signId,
   customSampler,
+  handPose,
+  blendshapes,
+  useGlbAvatar = true,
   timeRef,
   cameraPreset,
   mirrored,
@@ -75,6 +89,7 @@ export function AvatarViewport({
 }: AvatarViewportProps) {
   const controlsRef = useRef<OrbitControlsHandle | null>(null);
   const hideHead = CAMERA_PRESETS[cameraPreset].hideHead;
+  const activeSampler = customSampler ?? DEMO_SIGNS[signId].samplePose;
 
   return (
     <div
@@ -97,15 +112,43 @@ export function AvatarViewport({
         <directionalLight position={[-2.0, 2.0, 1.5]} intensity={0.5} color="#f8fafc" />
         <directionalLight position={[0, 2.4, -2.5]} intensity={0.75} color="#e2e8f0" />
 
-        <ProceduralClayAvatar
-          signId={signId}
-          customSampler={customSampler}
-          timeRef={timeRef}
-          hideHead={hideHead}
-          mirrored={mirrored}
-          highlightHands={highlightHands}
-          showTrail={showTrail}
-        />
+        {useGlbAvatar ? (
+          <Suspense
+            fallback={
+              <ProceduralClayAvatar
+                signId={signId}
+                customSampler={customSampler}
+                timeRef={timeRef}
+                hideHead={hideHead}
+                mirrored={mirrored}
+                highlightHands={highlightHands}
+                showTrail={showTrail}
+              />
+            }
+          >
+            <ClayAvatarModel
+              modelUrl={DEFAULT_AVATAR_URL}
+              poseSampler={activeSampler}
+              timeRef={timeRef}
+              handPose={handPose}
+              blendshapes={blendshapes}
+              hideHead={hideHead}
+              mirrored={mirrored}
+              highlightHands={highlightHands}
+              showTrail={showTrail}
+            />
+          </Suspense>
+        ) : (
+          <ProceduralClayAvatar
+            signId={signId}
+            customSampler={customSampler}
+            timeRef={timeRef}
+            hideHead={hideHead}
+            mirrored={mirrored}
+            highlightHands={highlightHands}
+            showTrail={showTrail}
+          />
+        )}
 
         <Grid
           position={[0, 0.85, 0]}

@@ -7,6 +7,7 @@
     "build:web": "bun --filter @libras/web build",
     "typecheck": "bun --filter '*' typecheck",
     "test:packages": "bun test packages",
+    "build:avatar": "bun run packages/avatar-engine/src/cli/build-avatar-glb.ts",
     "validate:glb": "bun run packages/avatar-engine/src/cli/validate-glb.ts",
     "lint": "bunx biome check .",
     "format": "bunx biome format --write .",

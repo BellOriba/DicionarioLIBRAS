@@ -169,6 +169,9 @@ export function validateAvatarRig(root: THREE.Object3D): RigValidationReport {
     if (node instanceof THREE.Mesh) {
       if (node.name) {
         submeshNames.add(node.name);
+        if (node.name.startsWith("mesh_")) {
+          submeshNames.add(node.name.slice(5));
+        }
       }
 
       const geometry = node.geometry;

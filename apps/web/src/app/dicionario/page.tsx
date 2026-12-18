@@ -1,6 +1,10 @@
 "use client";
 
-import { type CameraPresetKey, createPhonologyPreviewSampler } from "@libras/avatar-engine";
+import {
+  type CameraPresetKey,
+  type HandPoseMap,
+  createPhonologyPreviewSampler,
+} from "@libras/avatar-engine";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AvatarViewport } from "../../components/avatar/AvatarViewport";
@@ -77,6 +81,7 @@ export default function DicionarioPage() {
 
   const [selectedCode, setSelectedCode] = useState<string | null>(null);
   const [detail, setDetail] = useState<SignDetail | null>(null);
+  const [activeHandPose, setActiveHandPose] = useState<HandPoseMap | undefined>(undefined);
   const [notationTab, setNotationTab] = useState<"sigml" | "hamnosys" | "json">("sigml");
 
   // 3D Preview Player controls (zero-rerender timeRef clock)
@@ -192,6 +197,11 @@ export default function DicionarioPage() {
         const data = (await res.json()) as SignDetail;
         if (!cancelled) {
           setDetail(data);
+        }
+        const hsRes = await fetch(`${API_BASE_URL}/api/v1/handshapes/${data.dominant_cm_code}`);
+        if (hsRes.ok && !cancelled) {
+          const hsData = (await hsRes.json()) as { pose_json: HandPoseMap };
+          setActiveHandPose(hsData.pose_json);
         }
       } catch {
         // Handled by main search error banner
@@ -386,13 +396,14 @@ export default function DicionarioPage() {
                 <AvatarViewport
                   signId="OBRIGADO"
                   customSampler={previewSampler}
+                  handPose={activeHandPose}
                   timeRef={timeRef}
                   cameraPreset={cameraPreset}
                   mirrored={mirrored}
                   highlightHands={false}
                   showTrail={showTrail}
                   className="h-72 w-full sm:h-80"
-                  label={`${detail.gloss} · PA: ${detail.location_primary}${mirrored ? " · Canhoto" : ""}`}
+                  label={`${detail.gloss} · ${detail.dominant_cm_code} · PA: ${detail.location_primary}${mirrored ? " · Canhoto" : ""}`}
                 />
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <button
