@@ -1,0 +1,213 @@
+<!--
+  JASigning / HamNoSys 4.0 SiGML DTD subset validated in CI for DicionarioLIBRAS.
+  Follows official JASigning tag naming conventions (e.g. hamflathand, 8-way hampalm*,
+  hnm_head tag="NO"|"SH", hnm_mouthpicture picture="SAMPA").
+-->
+
+<!ELEMENT sigml (hns_sign+)>
+
+<!ELEMENT hns_sign (hamnosys_nonmanual?, hamnosys_manual)>
+<!ATTLIST hns_sign
+  gloss CDATA #REQUIRED
+>
+
+<!-- Non-manual features -->
+<!ELEMENT hamnosys_nonmanual (
+  hnm_shoulder |
+  hnm_body |
+  hnm_head |
+  hnm_eyegaze |
+  hnm_eyebrows |
+  hnm_eyelids |
+  hnm_nose |
+  hnm_mouthgesture |
+  hnm_mouthpicture
+)*>
+
+<!ELEMENT hnm_shoulder EMPTY>
+<!ATTLIST hnm_shoulder tag (UB | UL | UR | HL | HR | SB) #REQUIRED>
+
+<!ELEMENT hnm_body EMPTY>
+<!ATTLIST hnm_body tag (RL | RR | TL | TR | TF | TB | SI | ST) #REQUIRED>
+
+<!ELEMENT hnm_head EMPTY>
+<!ATTLIST hnm_head tag (NO | NF | NB | SH | SR | SL | TR | TL | PF | PB) #REQUIRED>
+
+<!ELEMENT hnm_eyegaze EMPTY>
+<!ATTLIST hnm_eyegaze tag (AD | FR | HD | UP | DN | LE | RI | LU | LD | RU | RD) #REQUIRED>
+
+<!ELEMENT hnm_eyebrows EMPTY>
+<!ATTLIST hnm_eyebrows tag (RB | RL | RR | FU | NA) #REQUIRED>
+
+<!ELEMENT hnm_eyelids EMPTY>
+<!ATTLIST hnm_eyelids tag (WB | SB | CB | BB | TB) #REQUIRED>
+
+<!ELEMENT hnm_nose EMPTY>
+<!ATTLIST hnm_nose tag (WR | TW | WI) #REQUIRED>
+
+<!ELEMENT hnm_mouthgesture EMPTY>
+<!ATTLIST hnm_mouthgesture tag CDATA #REQUIRED>
+
+<!ELEMENT hnm_mouthpicture EMPTY>
+<!ATTLIST hnm_mouthpicture picture CDATA #REQUIRED>
+
+<!-- Manual HamNoSys 4.0 elements -->
+<!ELEMENT hamnosys_manual (
+  hamsymmlr | hamsymmpar | hamalternatingmotion | hamparbegin | hamparend | hamplus | hamnondominant |
+  hamfist | hamflathand | hamfinger2 | hamfinger23 | hamfinger23spread | hamfinger2345 |
+  hampinch12 | hampinchall | hampinch12open | hamcee12 | hamceeall | hamceeopen |
+  hamthumboutmod | hamthumbacrossmod | hamthumbopenmod |
+  hamfingerstraightmod | hamfingerbendmod | hamfingerhookmod | hamfingercurvedmod |
+  hamfingercrossmod | hamdoublebent | hamdoublehooked |
+  hamindexfinger | hammiddlefinger | hamringfinger | hampinky |
+  hamextfingeru | hamextfingerur | hamextfingerr | hamextfingerdr |
+  hamextfingerd | hamextfingerdl | hamextfingerl | hamextfingerul |
+  hamextfingero | hamextfingeri | hamextfingeruo | hamextfingerui |
+  hamextfingerdo | hamextfingerdi | hamextfingerol | hamextfingeror |
+  hamextfingeril | hamextfingerir |
+  hampalmu | hampalmur | hampalmr | hampalmdr |
+  hampalmd | hampalmdl | hampalml | hampalmul |
+  hamhead | hamheadtop | hamforehead | hameyebrows | hameyes | hamnose |
+  hamcheek | hamear | hammouth | hamchin | hamunderchin | hamneck |
+  hamshoulders | hamshouldertop | hamchest | hamstomach | hamneutralspace |
+  hamlrat | hamclose | hamtouch | hambrush | hamgrasp | hambehind | hamabove | hambelow |
+  hammoveu | hammoved | hammovel | hammover | hammoveo | hammovei |
+  hammoveul | hammoveur | hammovedl | hammovedr |
+  hammoveuo | hammoveui | hammovedo | hammovedi |
+  hamarcu | hamarcd | hamarcl | hamarcr |
+  hamcircleu | hamcircled | hamcirclel | hamcircler | hamcircleo | hamcirclei |
+  hamzigzag | hamfingerplay | hamtwisting | hamnodding |
+  hamsmallmod | hamlargemod | hamfast | hamslow |
+  hamrepeatfromstart | hamrepeatfromstartseveral | hamrepeatcontinue
+)+>
+
+<!-- Symmetry & Composition -->
+<!ELEMENT hamsymmlr EMPTY>
+<!ELEMENT hamsymmpar EMPTY>
+<!ELEMENT hamalternatingmotion EMPTY>
+<!ELEMENT hamparbegin EMPTY>
+<!ELEMENT hamparend EMPTY>
+<!ELEMENT hamplus EMPTY>
+<!ELEMENT hamnondominant EMPTY>
+
+<!-- Handshapes & Modifiers -->
+<!ELEMENT hamfist EMPTY>
+<!ELEMENT hamflathand EMPTY>
+<!ELEMENT hamfinger2 EMPTY>
+<!ELEMENT hamfinger23 EMPTY>
+<!ELEMENT hamfinger23spread EMPTY>
+<!ELEMENT hamfinger2345 EMPTY>
+<!ELEMENT hampinch12 EMPTY>
+<!ELEMENT hampinchall EMPTY>
+<!ELEMENT hampinch12open EMPTY>
+<!ELEMENT hamcee12 EMPTY>
+<!ELEMENT hamceeall EMPTY>
+<!ELEMENT hamceeopen EMPTY>
+<!ELEMENT hamthumboutmod EMPTY>
+<!ELEMENT hamthumbacrossmod EMPTY>
+<!ELEMENT hamthumbopenmod EMPTY>
+<!ELEMENT hamfingerstraightmod EMPTY>
+<!ELEMENT hamfingerbendmod EMPTY>
+<!ELEMENT hamfingerhookmod EMPTY>
+<!ELEMENT hamfingercurvedmod EMPTY>
+<!ELEMENT hamfingercrossmod EMPTY>
+<!ELEMENT hamdoublebent EMPTY>
+<!ELEMENT hamdoublehooked EMPTY>
+<!ELEMENT hamindexfinger EMPTY>
+<!ELEMENT hammiddlefinger EMPTY>
+<!ELEMENT hamringfinger EMPTY>
+<!ELEMENT hampinky EMPTY>
+
+<!-- Extended Finger Directions -->
+<!ELEMENT hamextfingeru EMPTY>
+<!ELEMENT hamextfingerur EMPTY>
+<!ELEMENT hamextfingerr EMPTY>
+<!ELEMENT hamextfingerdr EMPTY>
+<!ELEMENT hamextfingerd EMPTY>
+<!ELEMENT hamextfingerdl EMPTY>
+<!ELEMENT hamextfingerl EMPTY>
+<!ELEMENT hamextfingerul EMPTY>
+<!ELEMENT hamextfingero EMPTY>
+<!ELEMENT hamextfingeri EMPTY>
+<!ELEMENT hamextfingeruo EMPTY>
+<!ELEMENT hamextfingerui EMPTY>
+<!ELEMENT hamextfingerdo EMPTY>
+<!ELEMENT hamextfingerdi EMPTY>
+<!ELEMENT hamextfingerol EMPTY>
+<!ELEMENT hamextfingeror EMPTY>
+<!ELEMENT hamextfingeril EMPTY>
+<!ELEMENT hamextfingerir EMPTY>
+
+<!-- 8 Perpendicular Palm Directions -->
+<!ELEMENT hampalmu EMPTY>
+<!ELEMENT hampalmur EMPTY>
+<!ELEMENT hampalmr EMPTY>
+<!ELEMENT hampalmdr EMPTY>
+<!ELEMENT hampalmd EMPTY>
+<!ELEMENT hampalmdl EMPTY>
+<!ELEMENT hampalml EMPTY>
+<!ELEMENT hampalmul EMPTY>
+
+<!-- Locations & Contact -->
+<!ELEMENT hamhead EMPTY>
+<!ELEMENT hamheadtop EMPTY>
+<!ELEMENT hamforehead EMPTY>
+<!ELEMENT hameyebrows EMPTY>
+<!ELEMENT hameyes EMPTY>
+<!ELEMENT hamnose EMPTY>
+<!ELEMENT hamcheek EMPTY>
+<!ELEMENT hamear EMPTY>
+<!ELEMENT hammouth EMPTY>
+<!ELEMENT hamchin EMPTY>
+<!ELEMENT hamunderchin EMPTY>
+<!ELEMENT hamneck EMPTY>
+<!ELEMENT hamshoulders EMPTY>
+<!ELEMENT hamshouldertop EMPTY>
+<!ELEMENT hamchest EMPTY>
+<!ELEMENT hamstomach EMPTY>
+<!ELEMENT hamneutralspace EMPTY>
+<!ELEMENT hamlrat EMPTY>
+<!ELEMENT hamclose EMPTY>
+<!ELEMENT hamtouch EMPTY>
+<!ELEMENT hambrush EMPTY>
+<!ELEMENT hamgrasp EMPTY>
+<!ELEMENT hambehind EMPTY>
+<!ELEMENT hamabove EMPTY>
+<!ELEMENT hambelow EMPTY>
+
+<!-- Movements & Modifiers -->
+<!ELEMENT hammoveu EMPTY>
+<!ELEMENT hammoved EMPTY>
+<!ELEMENT hammovel EMPTY>
+<!ELEMENT hammover EMPTY>
+<!ELEMENT hammoveo EMPTY>
+<!ELEMENT hammovei EMPTY>
+<!ELEMENT hammoveul EMPTY>
+<!ELEMENT hammoveur EMPTY>
+<!ELEMENT hammovedl EMPTY>
+<!ELEMENT hammovedr EMPTY>
+<!ELEMENT hammoveuo EMPTY>
+<!ELEMENT hammoveui EMPTY>
+<!ELEMENT hammovedo EMPTY>
+<!ELEMENT hammovedi EMPTY>
+<!ELEMENT hamarcu EMPTY>
+<!ELEMENT hamarcd EMPTY>
+<!ELEMENT hamarcl EMPTY>
+<!ELEMENT hamarcr EMPTY>
+<!ELEMENT hamcircleu EMPTY>
+<!ELEMENT hamcircled EMPTY>
+<!ELEMENT hamcirclel EMPTY>
+<!ELEMENT hamcircler EMPTY>
+<!ELEMENT hamcircleo EMPTY>
+<!ELEMENT hamcirclei EMPTY>
+<!ELEMENT hamzigzag EMPTY>
+<!ELEMENT hamfingerplay EMPTY>
+<!ELEMENT hamtwisting EMPTY>
+<!ELEMENT hamnodding EMPTY>
+<!ELEMENT hamsmallmod EMPTY>
+<!ELEMENT hamlargemod EMPTY>
+<!ELEMENT hamfast EMPTY>
+<!ELEMENT hamslow EMPTY>
+<!ELEMENT hamrepeatfromstart EMPTY>
+<!ELEMENT hamrepeatfromstartseveral EMPTY>
+<!ELEMENT hamrepeatcontinue EMPTY>

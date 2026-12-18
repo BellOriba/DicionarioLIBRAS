@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
-from app.routers import handshapes_router
+from app.routers import handshapes_router, sigml_router
 
 app = FastAPI(
     title=settings.app_name,
@@ -18,6 +18,7 @@ app.add_middleware(
 )
 
 app.include_router(handshapes_router)
+app.include_router(sigml_router)
 
 
 @app.get("/health", tags=["system"])
