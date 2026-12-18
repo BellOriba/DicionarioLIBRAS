@@ -12,6 +12,7 @@ from app.db.models import (
     SignVariant,
 )
 from app.db.seed_handshapes import seed_handshapes
+from app.db.seed_sample_signs import seed_sample_signs
 
 pytestmark = pytest.mark.integration
 
@@ -219,3 +220,53 @@ async def test_seed_79_handshapes_is_idempotent(
     codes = {item["code"] for item in payload["items"]}
     assert "CM_01_A" in codes
     assert "CM_79_PINCA_DUP" in codes
+
+
+@pytest.mark.asyncio
+async def test_dictionary_search_polysemy_irregulars_reverse_and_minimal_pairs(
+    db_session: AsyncSession,
+    api_client: httpx.AsyncClient,
+) -> None:
+    await seed_sample_signs(db_session)
+
+    # 1. Polysemy disambiguation: "banco" returns both senses
+    resp_banco = await api_client.get("/api/v1/search", params={"q": "banco"})
+    assert resp_banco.status_code == 200
+    banco_glosses = {item["gloss"] for item in resp_banco.json()["items"]}
+    assert {"BANCO_ASSENTO", "BANCO_FINANCEIRO"}.issubset(banco_glosses)
+
+    # 2. Irregular Portuguese form resolution: "fui" -> "ir"
+    resp_fui = await api_client.get("/api/v1/search", params={"q": "fui"})
+    assert resp_fui.status_code == 200
+    fui_body = resp_fui.json()
+    assert "ir" in fui_body["resolved_irregular_lemmas"]
+    assert any(item["gloss"] == "IR" for item in fui_body["items"])
+
+    # 3. Unaccented synonym search: "sabado" matches "sábado"
+    resp_sab = await api_client.get("/api/v1/search", params={"q": "sabado"})
+    assert resp_sab.status_code == 200
+    assert any(item["gloss"] == "SABADO" for item in resp_sab.json()["items"])
+
+    # 4. Reverse phonological search: CM_11_B_PLANA + testa -> OBRIGADO
+    resp_rev = await api_client.get(
+        "/api/v1/search",
+        params={"cm_code": "CM_11_B_PLANA", "location": "testa"},
+    )
+    assert resp_rev.status_code == 200
+    assert any(item["variant_code"] == "OBRIGADO_BR_STD" for item in resp_rev.json()["items"])
+
+    # 5. Exact Minimal Pairs: SABADO <-> APRENDER (location_primary: boca vs testa)
+    resp_mp = await api_client.get("/api/v1/signs/SABADO_BR_STD/minimal-pairs")
+    assert resp_mp.status_code == 200
+    pairs = resp_mp.json()
+    assert any(
+        p["variant_code"] == "APRENDER_BR_STD" and p["differing_parameter"] == "location_primary"
+        for p in pairs
+    )
+
+    # 6. Full sign detail includes DTD-valid SiGML and minimal pairs
+    resp_detail = await api_client.get("/api/v1/signs/SABADO_BR_STD")
+    assert resp_detail.status_code == 200
+    detail = resp_detail.json()
+    assert "<sigml>" in detail["sigml_xml"]
+    assert len(detail["minimal_pairs"]) >= 1

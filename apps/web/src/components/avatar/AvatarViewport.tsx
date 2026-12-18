@@ -1,6 +1,11 @@
 "use client";
 
-import { CAMERA_PRESETS, type CameraPresetKey, type DemoSignId } from "@libras/avatar-engine";
+import {
+  CAMERA_PRESETS,
+  type CameraPresetKey,
+  type DemoSignId,
+  type DemoSignPose,
+} from "@libras/avatar-engine";
 import { Grid, OrbitControls, PerspectiveCamera, View } from "@react-three/drei";
 import { useThree } from "@react-three/fiber";
 import { type ComponentRef, type RefObject, useEffect, useRef } from "react";
@@ -41,6 +46,7 @@ function CameraRig({ preset, mirrored, controlsRef }: CameraRigProps) {
 
 export interface AvatarViewportProps {
   signId: DemoSignId;
+  customSampler?: ((timeSec: number) => DemoSignPose) | undefined;
   timeRef: RefObject<number>;
   cameraPreset: CameraPresetKey;
   mirrored: boolean;
@@ -57,6 +63,7 @@ export interface AvatarViewportProps {
  */
 export function AvatarViewport({
   signId,
+  customSampler,
   timeRef,
   cameraPreset,
   mirrored,
@@ -92,6 +99,7 @@ export function AvatarViewport({
 
         <ProceduralClayAvatar
           signId={signId}
+          customSampler={customSampler}
           timeRef={timeRef}
           hideHead={hideHead}
           mirrored={mirrored}

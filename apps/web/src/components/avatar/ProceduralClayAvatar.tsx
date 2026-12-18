@@ -4,6 +4,7 @@ import {
   CLAY_MATERIAL_DEFAULTS,
   DEMO_SIGNS,
   type DemoSignId,
+  type DemoSignPose,
   createClayMaterial,
   sampleDeterministicTrail,
   solveTwoBoneIK,
@@ -15,6 +16,7 @@ import * as THREE from "three";
 
 interface ProceduralClayAvatarProps {
   signId: DemoSignId;
+  customSampler?: ((timeSec: number) => DemoSignPose) | undefined;
   timeRef: RefObject<number>;
   hideHead: boolean;
   mirrored: boolean;
@@ -98,13 +100,14 @@ function HandSubmesh({ name, side, material, groupRef }: HandSubmeshProps) {
  */
 export function ProceduralClayAvatar({
   signId,
+  customSampler,
   timeRef,
   hideHead,
   mirrored,
   highlightHands,
   showTrail,
 }: ProceduralClayAvatarProps) {
-  const sign = DEMO_SIGNS[signId];
+  const samplePose = customSampler ?? DEMO_SIGNS[signId].samplePose;
 
   const bodyMaterial = useMemo(() => createClayMaterial(), []);
   const handMaterial = useMemo(
@@ -142,13 +145,13 @@ export function ProceduralClayAvatar({
   const lineRef = useRef<ComponentRef<typeof Line>>(null);
   const trailBufferRef = useRef<number[]>(new Array<number>(TRAIL_SAMPLES * 3).fill(0));
   const initialTrailPoints = useMemo<[number, number, number][]>(
-    () => sampleDeterministicTrail((t) => sign.samplePose(t).rightHandPos, 0, 0.55, TRAIL_SAMPLES),
-    [sign],
+    () => sampleDeterministicTrail((t) => samplePose(t).rightHandPos, 0, 0.55, TRAIL_SAMPLES),
+    [samplePose],
   );
 
   useFrame(() => {
     const t = timeRef.current;
-    const pose = sign.samplePose(t);
+    const pose = samplePose(t);
 
     _targetR.set(pose.rightHandPos[0], pose.rightHandPos[1], pose.rightHandPos[2]);
     _targetL.set(pose.leftHandPos[0], pose.leftHandPos[1], pose.leftHandPos[2]);
@@ -184,7 +187,7 @@ export function ProceduralClayAvatar({
 
     if (showTrail && lineRef.current) {
       const points = sampleDeterministicTrail(
-        (ts) => sign.samplePose(ts).rightHandPos,
+        (ts) => samplePose(ts).rightHandPos,
         t,
         0.55,
         TRAIL_SAMPLES,

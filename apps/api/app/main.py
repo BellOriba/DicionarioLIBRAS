@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
-from app.routers import handshapes_router, sigml_router
+from app.routers import dictionary_router, handshapes_router, sigml_router
 
 app = FastAPI(
     title=settings.app_name,
@@ -17,6 +17,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(dictionary_router)
 app.include_router(handshapes_router)
 app.include_router(sigml_router)
 

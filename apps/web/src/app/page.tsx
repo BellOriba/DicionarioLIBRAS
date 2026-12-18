@@ -13,8 +13,14 @@ export default function HomePage() {
       </p>
       <div className="flex flex-wrap gap-3 pt-2">
         <Link
-          href="/atlas-cm"
+          href="/dicionario"
           className="rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+        >
+          Dicionário Fonológico →
+        </Link>
+        <Link
+          href="/atlas-cm"
+          className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-800 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
         >
           Atlas das 79 CMs (3D) →
         </Link>
