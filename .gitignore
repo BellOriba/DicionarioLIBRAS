@@ -13,6 +13,7 @@ dist/
 build/
 .turbo/
 .cache/
+*.tsbuildinfo
 .ruff_cache/
 .mypy_cache/
 .pytest_cache/

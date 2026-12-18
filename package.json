@@ -1,0 +1,17 @@
+{
+  "name": "dicionario-libras",
+  "private": true,
+  "workspaces": ["apps/web", "packages/*"],
+  "scripts": {
+    "dev:web": "bun --filter @libras/web dev",
+    "build:web": "bun --filter @libras/web build",
+    "typecheck": "bun --filter '*' typecheck",
+    "lint": "bunx biome check .",
+    "format": "bunx biome format --write .",
+    "check": "bunx biome check . && bun run typecheck"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "typescript": "^5.7.3"
+  }
+}
