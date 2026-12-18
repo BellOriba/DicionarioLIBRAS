@@ -6,9 +6,11 @@
     "dev:web": "bun --filter @libras/web dev",
     "build:web": "bun --filter @libras/web build",
     "typecheck": "bun --filter '*' typecheck",
+    "test:packages": "bun test packages",
+    "validate:glb": "bun run packages/avatar-engine/src/cli/validate-glb.ts",
     "lint": "bunx biome check .",
     "format": "bunx biome format --write .",
-    "check": "bunx biome check . && bun run typecheck"
+    "check": "bunx biome check . && bun run typecheck && bun run test:packages"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
