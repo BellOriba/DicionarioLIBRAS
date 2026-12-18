@@ -9,7 +9,7 @@ import {
   type PlaybackSpeed,
 } from "@libras/avatar-engine";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AvatarViewport } from "../../components/avatar/AvatarViewport";
 
 const PRESET_KEYS = Object.keys(CAMERA_PRESETS) as CameraPresetKey[];
@@ -26,19 +26,29 @@ export default function PlayerDemoPage() {
   const [loopAB, setLoopAB] = useState(false);
   const [loopStart, setLoopStart] = useState(0.4);
   const [loopEnd, setLoopEnd] = useState(1.3);
-  const [timeSec, setTimeSec] = useState(0);
+
+  // Mutable timeline ref updated at 60fps without React re-renders
+  const timeRef = useRef(0);
+  const scrubberRef = useRef<HTMLInputElement>(null);
+  const timeLabelRef = useRef<HTMLSpanElement>(null);
 
   const sign = DEMO_SIGNS[signId];
   const duration = sign.durationSec;
 
   // Reset timeline when switching signs
   useEffect(() => {
-    setTimeSec(0);
+    timeRef.current = 0;
+    if (scrubberRef.current) {
+      scrubberRef.current.value = "0";
+    }
+    if (timeLabelRef.current) {
+      timeLabelRef.current.textContent = `0.00s / ${duration.toFixed(2)}s`;
+    }
     setLoopStart(Number((duration * 0.25).toFixed(2)));
     setLoopEnd(Number((duration * 0.72).toFixed(2)));
   }, [duration]);
 
-  // Deterministic requestAnimationFrame clock supporting speed + A-B loop
+  // Zero-rerender requestAnimationFrame clock updating DOM scrubber & timeRef directly
   useEffect(() => {
     if (!isPlaying) {
       return;
@@ -50,16 +60,22 @@ export default function PlayerDemoPage() {
       const dt = Math.min(0.05, (now - lastTs) / 1000);
       lastTs = now;
 
-      setTimeSec((prev) => {
-        const next = prev + dt * speed;
-        if (loopAB && loopEnd > loopStart) {
-          if (next < loopStart || next >= loopEnd) {
-            return loopStart;
-          }
-          return next;
+      let next = timeRef.current + dt * speed;
+      if (loopAB && loopEnd > loopStart) {
+        if (next < loopStart || next >= loopEnd) {
+          next = loopStart;
         }
-        return next >= duration ? next % duration : next;
-      });
+      } else if (next >= duration) {
+        next %= duration;
+      }
+
+      timeRef.current = next;
+      if (scrubberRef.current) {
+        scrubberRef.current.value = next.toFixed(2);
+      }
+      if (timeLabelRef.current) {
+        timeLabelRef.current.textContent = `${next.toFixed(2)}s / ${duration.toFixed(2)}s`;
+      }
 
       rafId = requestAnimationFrame(tick);
     };
@@ -142,7 +158,7 @@ export default function PlayerDemoPage() {
         <div className="flex flex-col gap-3 lg:col-span-8">
           <AvatarViewport
             signId={signId}
-            timeSec={timeSec}
+            timeRef={timeRef}
             cameraPreset={cameraPreset}
             mirrored={mirrored}
             highlightHands={highlightHands}
@@ -180,22 +196,27 @@ export default function PlayerDemoPage() {
                 ))}
               </fieldset>
 
-              <span className="ml-auto font-mono text-xs text-slate-600">
-                {timeSec.toFixed(2)}s / {duration.toFixed(2)}s
+              <span ref={timeLabelRef} className="ml-auto font-mono text-xs text-slate-600">
+                0.00s / {duration.toFixed(2)}s
               </span>
             </div>
 
             <label className="flex flex-col gap-1 text-xs text-slate-600">
               <span>Linha do tempo (arraste com o player pausado para testar a trilha Line2)</span>
               <input
+                ref={scrubberRef}
                 type="range"
                 min={0}
                 max={duration}
                 step={0.01}
-                value={timeSec}
+                defaultValue={0}
                 onChange={(e) => {
+                  const val = Number(e.target.value);
                   setIsPlaying(false);
-                  setTimeSec(Number(e.target.value));
+                  timeRef.current = val;
+                  if (timeLabelRef.current) {
+                    timeLabelRef.current.textContent = `${val.toFixed(2)}s / ${duration.toFixed(2)}s`;
+                  }
                 }}
                 className="w-full accent-blue-700"
               />
@@ -248,7 +269,7 @@ export default function PlayerDemoPage() {
         <aside className="flex flex-col gap-4 lg:col-span-4">
           <AvatarViewport
             signId={signId}
-            timeSec={timeSec}
+            timeRef={timeRef}
             cameraPreset={mirrored ? "firstPersonLeft" : "firstPersonRight"}
             mirrored={mirrored}
             highlightHands={false}

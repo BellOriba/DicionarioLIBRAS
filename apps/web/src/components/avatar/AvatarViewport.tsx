@@ -41,7 +41,7 @@ function CameraRig({ preset, mirrored, controlsRef }: CameraRigProps) {
 
 export interface AvatarViewportProps {
   signId: DemoSignId;
-  timeSec: number;
+  timeRef: RefObject<number>;
   cameraPreset: CameraPresetKey;
   mirrored: boolean;
   highlightHands: boolean;
@@ -57,7 +57,7 @@ export interface AvatarViewportProps {
  */
 export function AvatarViewport({
   signId,
-  timeSec,
+  timeRef,
   cameraPreset,
   mirrored,
   highlightHands,
@@ -92,7 +92,7 @@ export function AvatarViewport({
 
         <ProceduralClayAvatar
           signId={signId}
-          timeSec={timeSec}
+          timeRef={timeRef}
           hideHead={hideHead}
           mirrored={mirrored}
           highlightHands={highlightHands}

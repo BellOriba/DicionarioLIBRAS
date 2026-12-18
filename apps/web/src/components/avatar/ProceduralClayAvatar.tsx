@@ -9,51 +9,17 @@ import {
   solveTwoBoneIK,
 } from "@libras/avatar-engine";
 import { Line } from "@react-three/drei";
-import { useEffect, useMemo } from "react";
+import { useFrame } from "@react-three/fiber";
+import { type ComponentRef, type RefObject, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
 interface ProceduralClayAvatarProps {
   signId: DemoSignId;
-  timeSec: number;
+  timeRef: RefObject<number>;
   hideHead: boolean;
   mirrored: boolean;
   highlightHands: boolean;
   showTrail: boolean;
-}
-
-interface LimbSegmentProps {
-  start: THREE.Vector3;
-  end: THREE.Vector3;
-  radiusTop: number;
-  radiusBottom: number;
-  material: THREE.MeshStandardMaterial;
-}
-
-function LimbSegment({ start, end, radiusTop, radiusBottom, material }: LimbSegmentProps) {
-  const { position, quaternion, length } = useMemo(() => {
-    const dir = new THREE.Vector3().subVectors(end, start);
-    const len = Math.max(0.01, dir.length());
-    const mid = new THREE.Vector3().addVectors(start, end).multiplyScalar(0.5);
-    const quat = new THREE.Quaternion().setFromUnitVectors(
-      new THREE.Vector3(0, 1, 0),
-      dir.clone().normalize(),
-    );
-    return { position: mid, quaternion: quat, length: len };
-  }, [start, end]);
-
-  return (
-    <mesh position={position} quaternion={quaternion} material={material} castShadow receiveShadow>
-      <cylinderGeometry args={[radiusTop, radiusBottom, length, 16]} />
-    </mesh>
-  );
-}
-
-interface HandMeshProps {
-  name: "leftHand" | "rightHand";
-  position: THREE.Vector3;
-  rollRad: number;
-  side: 1 | -1;
-  material: THREE.MeshStandardMaterial;
 }
 
 const FINGERS: readonly (readonly [number, number])[] = [
@@ -63,14 +29,46 @@ const FINGERS: readonly (readonly [number, number])[] = [
   [0.024, 0.056],
 ];
 
-function HandSubmesh({ name, position, rollRad, side, material }: HandMeshProps) {
+const RIGHT_SHOULDER = new THREE.Vector3(0.19, 1.44, 0);
+const LEFT_SHOULDER = new THREE.Vector3(-0.19, 1.44, 0);
+const RIGHT_POLE = new THREE.Vector3(0.45, 1.12, -0.22);
+const LEFT_POLE = new THREE.Vector3(-0.45, 1.12, -0.22);
+const UPPER_ARM_LEN = 0.28;
+const LOWER_ARM_LEN = 0.26;
+const UP_AXIS = new THREE.Vector3(0, 1, 0);
+const TRAIL_SAMPLES = 28;
+
+// Scratch vectors reused inside useFrame (zero per-frame GC allocations)
+const _dir = new THREE.Vector3();
+const _mid = new THREE.Vector3();
+const _targetR = new THREE.Vector3();
+const _targetL = new THREE.Vector3();
+
+function alignLimbMesh(mesh: THREE.Mesh | null, start: THREE.Vector3, end: THREE.Vector3): void {
+  if (!mesh) {
+    return;
+  }
+  _dir.subVectors(end, start);
+  const len = Math.max(0.01, _dir.length());
+  _mid.addVectors(start, end).multiplyScalar(0.5);
+  mesh.position.copy(_mid);
+  mesh.quaternion.setFromUnitVectors(UP_AXIS, _dir.normalize());
+  mesh.scale.set(1, len, 1);
+}
+
+interface HandSubmeshProps {
+  name: "leftHand" | "rightHand";
+  side: 1 | -1;
+  material: THREE.MeshStandardMaterial;
+  groupRef: RefObject<THREE.Group | null>;
+}
+
+function HandSubmesh({ name, side, material, groupRef }: HandSubmeshProps) {
   return (
-    <group name={name} position={position} rotation={[0.15, 0, rollRad]}>
-      {/* Palm */}
+    <group ref={groupRef} name={name} rotation={[0.15, 0, 0]}>
       <mesh material={material} castShadow receiveShadow>
         <boxGeometry args={[0.074, 0.082, 0.022]} />
       </mesh>
-      {/* 4 articulated fingers (index -> little) */}
       {FINGERS.map(([xOffset, fingerLength]) => (
         <mesh
           key={xOffset}
@@ -81,7 +79,6 @@ function HandSubmesh({ name, position, rollRad, side, material }: HandMeshProps)
           <capsuleGeometry args={[0.0075, fingerLength - 0.012, 6, 10]} />
         </mesh>
       ))}
-      {/* Thumb (ThumbMetacarpal / Proximal / Distal silhouette) */}
       <mesh
         position={[-side * 0.046, 0.008, 0.01]}
         rotation={[0, 0, side * 0.65]}
@@ -94,22 +91,14 @@ function HandSubmesh({ name, position, rollRad, side, material }: HandMeshProps)
   );
 }
 
-const RIGHT_SHOULDER = new THREE.Vector3(0.19, 1.44, 0);
-const LEFT_SHOULDER = new THREE.Vector3(-0.19, 1.44, 0);
-const RIGHT_POLE = new THREE.Vector3(0.45, 1.12, -0.22);
-const LEFT_POLE = new THREE.Vector3(-0.45, 1.12, -0.22);
-const UPPER_ARM_LEN = 0.28;
-const LOWER_ARM_LEN = 0.26;
-
 /**
- * Procedural clay mannequin implementing the exact submesh contract
- * (`head`, `torso`, `leftHand`, `rightHand`), 2-Bone Analytical IK,
- * per-instance cloned materials, mirror mode (`scale.x = -1`), and
- * deterministic `Line2` motion trail.
+ * Procedural clay mannequin updated imperatively inside `useFrame` via `timeRef`
+ * (zero React re-renders per frame) so Next.js navigation and UI controls remain
+ * 100% responsive even with multiple active `<View>` viewports.
  */
 export function ProceduralClayAvatar({
   signId,
-  timeSec,
+  timeRef,
   hideHead,
   mirrored,
   highlightHands,
@@ -117,7 +106,6 @@ export function ProceduralClayAvatar({
 }: ProceduralClayAvatarProps) {
   const sign = DEMO_SIGNS[signId];
 
-  // Per-instance clay materials (disposed cleanly on unmount)
   const bodyMaterial = useMemo(() => createClayMaterial(), []);
   const handMaterial = useMemo(
     () =>
@@ -140,105 +128,129 @@ export function ProceduralClayAvatar({
     };
   }, [handMaterial]);
 
-  const pose = sign.samplePose(timeSec);
+  const headRef = useRef<THREE.Group>(null);
+  const rightUpperArmRef = useRef<THREE.Mesh>(null);
+  const rightLowerArmRef = useRef<THREE.Mesh>(null);
+  const rightElbowRef = useRef<THREE.Mesh>(null);
+  const rightHandRef = useRef<THREE.Group>(null);
 
-  const rightTarget = useMemo(() => new THREE.Vector3(...pose.rightHandPos), [pose.rightHandPos]);
-  const leftTarget = useMemo(() => new THREE.Vector3(...pose.leftHandPos), [pose.leftHandPos]);
+  const leftUpperArmRef = useRef<THREE.Mesh>(null);
+  const leftLowerArmRef = useRef<THREE.Mesh>(null);
+  const leftElbowRef = useRef<THREE.Mesh>(null);
+  const leftHandRef = useRef<THREE.Group>(null);
 
-  const rightIK = useMemo(
-    () => solveTwoBoneIK(RIGHT_SHOULDER, rightTarget, RIGHT_POLE, UPPER_ARM_LEN, LOWER_ARM_LEN),
-    [rightTarget],
+  const lineRef = useRef<ComponentRef<typeof Line>>(null);
+  const trailBufferRef = useRef<number[]>(new Array<number>(TRAIL_SAMPLES * 3).fill(0));
+  const initialTrailPoints = useMemo<[number, number, number][]>(
+    () => sampleDeterministicTrail((t) => sign.samplePose(t).rightHandPos, 0, 0.55, TRAIL_SAMPLES),
+    [sign],
   );
-  const leftIK = useMemo(
-    () => solveTwoBoneIK(LEFT_SHOULDER, leftTarget, LEFT_POLE, UPPER_ARM_LEN, LOWER_ARM_LEN),
-    [leftTarget],
-  );
 
-  const trailPoints = useMemo(() => {
-    if (!showTrail) {
-      return [];
+  useFrame(() => {
+    const t = timeRef.current;
+    const pose = sign.samplePose(t);
+
+    _targetR.set(pose.rightHandPos[0], pose.rightHandPos[1], pose.rightHandPos[2]);
+    _targetL.set(pose.leftHandPos[0], pose.leftHandPos[1], pose.leftHandPos[2]);
+
+    const rightIK = solveTwoBoneIK(
+      RIGHT_SHOULDER,
+      _targetR,
+      RIGHT_POLE,
+      UPPER_ARM_LEN,
+      LOWER_ARM_LEN,
+    );
+    const leftIK = solveTwoBoneIK(LEFT_SHOULDER, _targetL, LEFT_POLE, UPPER_ARM_LEN, LOWER_ARM_LEN);
+
+    alignLimbMesh(rightUpperArmRef.current, RIGHT_SHOULDER, rightIK.elbowPosition);
+    alignLimbMesh(rightLowerArmRef.current, rightIK.elbowPosition, rightIK.handPosition);
+    rightElbowRef.current?.position.copy(rightIK.elbowPosition);
+    if (rightHandRef.current) {
+      rightHandRef.current.position.copy(rightIK.handPosition);
+      rightHandRef.current.rotation.set(0.15, 0, pose.rightWristRoll);
     }
-    return sampleDeterministicTrail((t) => sign.samplePose(t).rightHandPos, timeSec, 0.55, 28);
-  }, [showTrail, sign, timeSec]);
+
+    alignLimbMesh(leftUpperArmRef.current, LEFT_SHOULDER, leftIK.elbowPosition);
+    alignLimbMesh(leftLowerArmRef.current, leftIK.elbowPosition, leftIK.handPosition);
+    leftElbowRef.current?.position.copy(leftIK.elbowPosition);
+    if (leftHandRef.current) {
+      leftHandRef.current.position.copy(leftIK.handPosition);
+      leftHandRef.current.rotation.set(0.15, 0, 0);
+    }
+
+    if (headRef.current) {
+      headRef.current.rotation.x = pose.headNodRad;
+    }
+
+    if (showTrail && lineRef.current) {
+      const points = sampleDeterministicTrail(
+        (ts) => sign.samplePose(ts).rightHandPos,
+        t,
+        0.55,
+        TRAIL_SAMPLES,
+      );
+      const buf = trailBufferRef.current;
+      for (let i = 0; i < points.length; i += 1) {
+        const pt = points[i];
+        if (pt) {
+          buf[i * 3] = pt[0];
+          buf[i * 3 + 1] = pt[1];
+          buf[i * 3 + 2] = pt[2];
+        }
+      }
+      lineRef.current.geometry.setPositions(buf);
+    }
+  });
 
   return (
     <group name="avatar_root" scale={[mirrored ? -1 : 1, 1, 1]}>
-      {/* Torso + Shoulders + Hips submesh */}
       <group name="torso">
-        {/* Pelvis / Hips */}
         <mesh position={[0, 0.96, 0]} material={bodyMaterial} castShadow receiveShadow>
           <cylinderGeometry args={[0.145, 0.135, 0.16, 24]} />
         </mesh>
-        {/* Waist / Spine */}
         <mesh position={[0, 1.14, 0]} material={bodyMaterial} castShadow receiveShadow>
           <cylinderGeometry args={[0.155, 0.135, 0.24, 24]} />
         </mesh>
-        {/* Chest / Upper Torso */}
         <mesh position={[0, 1.35, 0]} material={bodyMaterial} castShadow receiveShadow>
           <capsuleGeometry args={[0.165, 0.16, 12, 24]} />
         </mesh>
-        {/* Shoulder Caps */}
         <mesh position={RIGHT_SHOULDER} material={bodyMaterial} castShadow>
           <sphereGeometry args={[0.058, 16, 16]} />
         </mesh>
         <mesh position={LEFT_SHOULDER} material={bodyMaterial} castShadow>
           <sphereGeometry args={[0.058, 16, 16]} />
         </mesh>
-        {/* Neck */}
         <mesh position={[0, 1.54, 0]} material={bodyMaterial} castShadow>
           <cylinderGeometry args={[0.05, 0.058, 0.1, 16]} />
         </mesh>
 
-        {/* Right Arm (2-Bone IK) */}
-        <LimbSegment
-          start={RIGHT_SHOULDER}
-          end={rightIK.elbowPosition}
-          radiusTop={0.044}
-          radiusBottom={0.036}
-          material={bodyMaterial}
-        />
-        <mesh position={rightIK.elbowPosition} material={bodyMaterial} castShadow>
+        {/* Unit-height limb cylinders scaled cleanly in useFrame */}
+        <mesh ref={rightUpperArmRef} material={bodyMaterial} castShadow receiveShadow>
+          <cylinderGeometry args={[0.044, 0.036, 1, 16]} />
+        </mesh>
+        <mesh ref={rightElbowRef} material={bodyMaterial} castShadow>
           <sphereGeometry args={[0.038, 14, 14]} />
         </mesh>
-        <LimbSegment
-          start={rightIK.elbowPosition}
-          end={rightIK.handPosition}
-          radiusTop={0.034}
-          radiusBottom={0.026}
-          material={bodyMaterial}
-        />
+        <mesh ref={rightLowerArmRef} material={bodyMaterial} castShadow receiveShadow>
+          <cylinderGeometry args={[0.034, 0.026, 1, 16]} />
+        </mesh>
 
-        {/* Left Arm (2-Bone IK) */}
-        <LimbSegment
-          start={LEFT_SHOULDER}
-          end={leftIK.elbowPosition}
-          radiusTop={0.044}
-          radiusBottom={0.036}
-          material={bodyMaterial}
-        />
-        <mesh position={leftIK.elbowPosition} material={bodyMaterial} castShadow>
+        <mesh ref={leftUpperArmRef} material={bodyMaterial} castShadow receiveShadow>
+          <cylinderGeometry args={[0.044, 0.036, 1, 16]} />
+        </mesh>
+        <mesh ref={leftElbowRef} material={bodyMaterial} castShadow>
           <sphereGeometry args={[0.038, 14, 14]} />
         </mesh>
-        <LimbSegment
-          start={leftIK.elbowPosition}
-          end={leftIK.handPosition}
-          radiusTop={0.034}
-          radiusBottom={0.026}
-          material={bodyMaterial}
-        />
+        <mesh ref={leftLowerArmRef} material={bodyMaterial} castShadow receiveShadow>
+          <cylinderGeometry args={[0.034, 0.026, 1, 16]} />
+        </mesh>
       </group>
 
       {/* Head submesh — hidden cleanly via `visible={!hideHead}` in 1st-person view */}
-      <group
-        name="head"
-        visible={!hideHead}
-        position={[0, 1.66, 0]}
-        rotation={[pose.headNodRad, 0, 0]}
-      >
+      <group ref={headRef} name="head" visible={!hideHead} position={[0, 1.66, 0]}>
         <mesh material={bodyMaterial} castShadow receiveShadow>
           <capsuleGeometry args={[0.092, 0.065, 14, 24]} />
         </mesh>
-        {/* Subtle facial landmarks for NMF orientation cues */}
         <mesh position={[0, -0.005, 0.092]} material={bodyMaterial}>
           <coneGeometry args={[0.016, 0.036, 10]} />
         </mesh>
@@ -250,26 +262,18 @@ export function ProceduralClayAvatar({
         </mesh>
       </group>
 
-      {/* Hands submeshes — independently highlightable */}
-      <HandSubmesh
-        name="rightHand"
-        position={rightIK.handPosition}
-        rollRad={pose.rightWristRoll}
-        side={1}
-        material={handMaterial}
-      />
-      <HandSubmesh
-        name="leftHand"
-        position={leftIK.handPosition}
-        rollRad={0}
-        side={-1}
-        material={handMaterial}
-      />
+      <HandSubmesh name="rightHand" side={1} material={handMaterial} groupRef={rightHandRef} />
+      <HandSubmesh name="leftHand" side={-1} material={handMaterial} groupRef={leftHandRef} />
 
-      {/* Deterministic Line2 Motion Trail (stable on pause, scrub, speed, loop A-B) */}
-      {showTrail && trailPoints.length >= 2 ? (
-        <Line points={trailPoints} color="#1d4ed8" lineWidth={3} transparent opacity={0.9} />
-      ) : null}
+      <Line
+        ref={lineRef}
+        visible={showTrail}
+        points={initialTrailPoints}
+        color="#1d4ed8"
+        lineWidth={3}
+        transparent
+        opacity={0.9}
+      />
     </group>
   );
 }
