@@ -97,27 +97,27 @@ export function ArticulatedClayHand({ pose, mirrored = false }: ArticulatedClayH
       </mesh>
 
       {/* Thumb chain: ThumbMetacarpal -> ThumbProximal -> ThumbDistal (VRM 1.0) */}
-      <group position={[-0.048, -0.015, 0.014]} rotation={[0, 0.45, 0.45]}>
+      <group position={[-0.046, 0.002, 0.02]} rotation={[0, 0.2, 0.05]}>
         <group ref={registerJoint("rightThumbMetacarpal")}>
           <mesh material={jointMaterial}>
-            <sphereGeometry args={[0.0115, 12, 12]} />
+            <sphereGeometry args={[0.011, 12, 12]} />
           </mesh>
-          <mesh position={[0, 0.018, 0]} material={material} castShadow>
-            <capsuleGeometry args={[0.0105, 0.022, 8, 12]} />
+          <mesh position={[0, 0.014, 0]} material={material} castShadow>
+            <capsuleGeometry args={[0.01, 0.016, 8, 12]} />
           </mesh>
-          <group position={[0, 0.036, 0]} ref={registerJoint("rightThumbProximal")}>
+          <group position={[0, 0.028, 0]} ref={registerJoint("rightThumbProximal")}>
             <mesh material={jointMaterial}>
-              <sphereGeometry args={[0.0105, 12, 12]} />
+              <sphereGeometry args={[0.01, 12, 12]} />
             </mesh>
-            <mesh position={[0, 0.015, 0]} material={material} castShadow>
-              <capsuleGeometry args={[0.0095, 0.018, 8, 12]} />
+            <mesh position={[0, 0.012, 0]} material={material} castShadow>
+              <capsuleGeometry args={[0.0092, 0.014, 8, 12]} />
             </mesh>
-            <group position={[0, 0.03, 0]} ref={registerJoint("rightThumbDistal")}>
+            <group position={[0, 0.024, 0]} ref={registerJoint("rightThumbDistal")}>
               <mesh material={jointMaterial}>
-                <sphereGeometry args={[0.0092, 12, 12]} />
+                <sphereGeometry args={[0.0088, 12, 12]} />
               </mesh>
-              <mesh position={[0, 0.012, 0]} material={material} castShadow>
-                <capsuleGeometry args={[0.0085, 0.014, 8, 12]} />
+              <mesh position={[0, 0.01, 0]} material={material} castShadow>
+                <capsuleGeometry args={[0.0082, 0.011, 8, 12]} />
               </mesh>
             </group>
           </group>

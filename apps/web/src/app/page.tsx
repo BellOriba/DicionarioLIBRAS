@@ -19,6 +19,12 @@ export default function HomePage() {
           Atlas das 79 CMs (3D) →
         </Link>
         <Link
+          href="/datilologia"
+          className="rounded-lg border border-blue-700 bg-blue-50 px-5 py-2.5 text-sm font-medium text-blue-900 transition hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+        >
+          Datilologia 3D (Treinador) →
+        </Link>
+        <Link
           href="/player"
           className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-800 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
         >

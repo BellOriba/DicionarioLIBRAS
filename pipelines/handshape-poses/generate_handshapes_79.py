@@ -45,7 +45,13 @@ def finger_pose(
 
 def build_hand_pose(
     *,
-    thumb: tuple[float, float, float, float] = (15.0, 20.0, 10.0, 10.0),
+    thumb: tuple[float, float, float, float, float] | tuple[float, float, float, float] = (
+        10.0,
+        10.0,
+        -6.0,
+        8.0,
+        6.0,
+    ),
     index: tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0),
     middle: tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0),
     ring: tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0),
@@ -53,13 +59,19 @@ def build_hand_pose(
 ) -> dict[str, list[float]]:
     """Build 15 right-hand VRM 1.0 finger bone quaternions.
 
-    thumb: (metacarpal_x, metacarpal_y, proximal_x, distal_x)
+    thumb: (meta_x, meta_y, meta_z, prox_x, dist_x) — or legacy 4-tuple defaulting meta_z=-12
     other fingers: (proximal_x, intermediate_x, distal_x, spread_z)
     """
+    if len(thumb) == 5:
+        mx, my, mz, px, dx = thumb
+    else:
+        mx, my, px, dx = thumb
+        mz = -12.0
+
     pose: dict[str, list[float]] = {
-        "rightThumbMetacarpal": euler_xyz_to_quat(thumb[0], thumb[1], 18.0),
-        "rightThumbProximal": euler_xyz_to_quat(thumb[2], 0.0, 0.0),
-        "rightThumbDistal": euler_xyz_to_quat(thumb[3], 0.0, 0.0),
+        "rightThumbMetacarpal": euler_xyz_to_quat(mx, my, mz),
+        "rightThumbProximal": euler_xyz_to_quat(px, 0.0, 0.0),
+        "rightThumbDistal": euler_xyz_to_quat(dx, 0.0, 0.0),
     }
     pose.update(finger_pose("rightIndex", *index))
     pose.update(finger_pose("rightMiddle", *middle))
@@ -74,17 +86,21 @@ EXT_L = (0.0, 0.0, 0.0, 10.0)
 EXT_R = (0.0, 0.0, 0.0, -10.0)
 EXT_W_L = (0.0, 0.0, 0.0, 16.0)
 EXT_W_R = (0.0, 0.0, 0.0, -16.0)
-CURV = (35.0, 50.0, 40.0, 0.0)
-HOOK = (10.0, 75.0, 65.0, 0.0)
+CURV = (38.0, 52.0, 42.0, 0.0)
+HOOK = (14.0, 78.0, 68.0, 0.0)
 BENT = (85.0, 10.0, 5.0, 0.0)
 CLOSED = (88.0, 95.0, 70.0, 0.0)
-PINCH = (48.0, 42.0, 32.0, 0.0)
+PINCH = (66.0, 62.0, 52.0, 0.0)
 
-THUMB_OUT = (-10.0, -15.0, 0.0, 0.0)
-THUMB_SIDE = (20.0, 12.0, 10.0, 8.0)
-THUMB_ACROSS = (48.0, 48.0, 38.0, 28.0)
-THUMB_OPPOSED = (40.0, 55.0, 25.0, 20.0)
-THUMB_TUCKED = (58.0, 58.0, 48.0, 40.0)
+# Thumb presets: (meta_x, meta_y, meta_z, prox_x, dist_x)
+# Positive meta_x tilts forward (+Z); negative prox_x/dist_x curls thumb tip UP toward fingertips.
+# Negative meta_z tilts thumb inward (+X) across palm; positive tilts outward (-X).
+THUMB_OUT = (4.0, -10.0, 38.0, 0.0, 0.0)
+THUMB_SIDE = (8.0, 4.0, -6.0, 4.0, 4.0)
+THUMB_ACROSS = (62.0, 12.0, -64.0, -34.0, -18.0)
+THUMB_OPPOSED = (88.0, 12.0, -24.0, -28.0, -30.0)
+THUMB_C_ARC = (82.0, 10.0, -16.0, -22.0, -22.0)
+THUMB_TUCKED = (44.0, 12.0, -56.0, -18.0, -12.0)
 
 
 # (num, slug, family, label_pt, brito46, pimenta61, felipe64, signbank, hamnosys, pose_kwargs)
@@ -134,13 +150,13 @@ RAW_HANDSHAPES: list[tuple[int, str, str, str, str | None, str | None, str | Non
     (36, "V", "dois_dedos", "CM 36 — V / 2 (indicador e médio separados)", "23", "31", "34", "CM_V", "hamfinger23spread,hamthumbacrossmod", {"thumb": THUMB_ACROSS, "index": EXT_L, "middle": EXT_R, "ring": CLOSED, "little": CLOSED}),
     (37, "U", "dois_dedos", "CM 37 — U (indicador e médio unidos)", "24", "32", "35", "CM_U", "hamfinger23,hamthumbacrossmod", {"thumb": THUMB_ACROSS, "index": EXT, "middle": EXT, "ring": CLOSED, "little": CLOSED}),
     (38, "R", "dois_dedos", "CM 38 — R (indicador e médio cruzados)", "25", "33", "36", "CM_R", "hamfinger23,hamfingercrossmod", {"thumb": THUMB_ACROSS, "index": (5.0, 0.0, 0.0, -8.0), "middle": (12.0, 5.0, 0.0, 8.0), "ring": CLOSED, "little": CLOSED}),
-    (39, "K", "dois_dedos", "CM 39 — K / P (indicador e médio com polegar entre eles)", "26", "34", "37", "CM_K", "hamfinger23spread,hamthumbopenmod", {"thumb": (25.0, 35.0, 15.0, 10.0), "index": EXT_L, "middle": (35.0, 5.0, 0.0, -5.0), "ring": CLOSED, "little": CLOSED}),
-    (40, "H", "dois_dedos", "CM 40 — H (indicador e médio estendidos com polegar intermediário)", "27", "35", "38", "CM_H", "hamfinger23,hamthumbopenmod", {"thumb": (28.0, 38.0, 12.0, 8.0), "index": EXT, "middle": (18.0, 5.0, 0.0, 0.0), "ring": CLOSED, "little": CLOSED}),
+    (39, "K", "dois_dedos", "CM 39 — K / P (indicador e médio com polegar entre eles)", "26", "34", "37", "CM_K", "hamfinger23spread,hamthumbopenmod", {"thumb": (36.0, 12.0, -36.0, -18.0, -10.0), "index": (0.0, 0.0, 0.0, 8.0), "middle": (42.0, 8.0, 0.0, -6.0), "ring": CLOSED, "little": CLOSED}),
+    (40, "H", "dois_dedos", "CM 40 — H (indicador e médio estendidos com polegar intermediário)", "27", "35", "38", "CM_H", "hamfinger23,hamthumbopenmod", {"thumb": (34.0, 12.0, -34.0, -16.0, -8.0), "index": EXT, "middle": (22.0, 5.0, 0.0, 0.0), "ring": CLOSED, "little": CLOSED}),
     (41, "V_CURV", "dois_dedos", "CM 41 — V curvado (garra dupla)", "28", "36", "39", "CM_V_CURV", "hamfinger23spread,hamfingerhookmod", {"thumb": THUMB_ACROSS, "index": (25.0, 65.0, 55.0, 8.0), "middle": (25.0, 65.0, 55.0, -8.0), "ring": CLOSED, "little": CLOSED}),
     (42, "U_CURV", "dois_dedos", "CM 42 — U curvado (indicador e médio unidos em gancho)", "29", "37", "40", "CM_U_CURV", "hamfinger23,hamfingerhookmod", {"thumb": THUMB_ACROSS, "index": HOOK, "middle": HOOK, "ring": CLOSED, "little": CLOSED}),
     (43, "V_POL", "dois_dedos", "CM 43 — 3 em LIBRAS / V com polegar aberto", "30", "38", "41", "CM_3_LIBRAS", "hamfinger23spread,hamthumboutmod", {"thumb": THUMB_OUT, "index": EXT_L, "middle": EXT_R, "ring": CLOSED, "little": CLOSED}),
     (44, "U_POL", "dois_dedos", "CM 44 — U com polegar estendido", "31", "39", "42", "CM_U_POL", "hamfinger23,hamthumboutmod", {"thumb": THUMB_OUT, "index": EXT, "middle": EXT, "ring": CLOSED, "little": CLOSED}),
-    (45, "N_DEDOS", "dois_dedos", "CM 45 — N (indicador e médio apontados para baixo)", "32", "40", "43", "CM_N", "hamfinger23,hamfingerbendmod", {"thumb": THUMB_ACROSS, "index": BENT, "middle": BENT, "ring": CLOSED, "little": CLOSED}),
+    (45, "N_DEDOS", "dois_dedos", "CM 45 — N (indicador e médio unidos estendidos)", "32", "40", "43", "CM_N", "hamfinger23,hamthumbacrossmod", {"thumb": THUMB_ACROSS, "index": EXT, "middle": EXT, "ring": CLOSED, "little": CLOSED}),
     (46, "ILY_2", "dois_dedos", "CM 46 — Indicador e mínimo estendidos (chifres)", "33", "41", "44", "CM_CHIFRES", "hamfinger2,hampinky,hamthumbacrossmod", {"thumb": THUMB_ACROSS, "index": EXT_L, "middle": CLOSED, "ring": CLOSED, "little": EXT_R}),
     (47, "ILY", "dois_dedos", "CM 47 — ILY (polegar, indicador e mínimo estendidos)", "34", "42", "45", "CM_ILY", "hamfinger2,hampinky,hamthumboutmod", {"thumb": THUMB_OUT, "index": EXT_L, "middle": CLOSED, "ring": CLOSED, "little": EXT_R}),
     (48, "V_DOBR", "dois_dedos", "CM 48 — V dobrado em 90°", None, "43", "46", "CM_V_DOB", "hamfinger23spread,hamfingerbendmod", {"thumb": THUMB_ACROSS, "index": (80.0, 10.0, 5.0, 10.0), "middle": (80.0, 10.0, 5.0, -10.0), "ring": CLOSED, "little": CLOSED}),
@@ -149,7 +165,7 @@ RAW_HANDSHAPES: list[tuple[int, str, str, str, str | None, str | None, str | Non
 
     # --- Família 5: Três Dedos (51-59) ---
     (51, "W", "tres_dedos", "CM 51 — W / 6 (indicador, médio e anelar separados)", "35", "44", "48", "CM_W", "hamfinger2345,hampinky,hamthumbacrossmod", {"thumb": THUMB_ACROSS, "index": EXT_L, "middle": EXT, "ring": EXT_R, "little": CLOSED}),
-    (52, "M", "tres_dedos", "CM 52 — M (indicador, médio e anelar unidos)", "36", "45", "49", "CM_M", "hamfinger2345,hampinky,hamfingerbendmod", {"thumb": THUMB_ACROSS, "index": BENT, "middle": BENT, "ring": BENT, "little": CLOSED}),
+    (52, "M", "tres_dedos", "CM 52 — M (indicador, médio e anelar unidos estendidos)", "36", "45", "49", "CM_M", "hamfinger2345,hampinky,hamthumbacrossmod", {"thumb": THUMB_ACROSS, "index": EXT, "middle": EXT, "ring": EXT, "little": CLOSED}),
     (53, "3_UNIDOS", "tres_dedos", "CM 53 — Três dedos unidos estendidos", "37", "46", "50", "CM_3_UN", "hamfinger2345,hampinky", {"thumb": THUMB_ACROSS, "index": EXT, "middle": EXT, "ring": EXT, "little": CLOSED}),
     (54, "W_CURV", "tres_dedos", "CM 54 — W curvado (três dedos em garra)", None, "47", "51", "CM_W_CURV", "hamfinger2345,hampinky,hamfingerhookmod", {"thumb": THUMB_ACROSS, "index": (28.0, 62.0, 50.0, 8.0), "middle": (28.0, 62.0, 50.0, 0.0), "ring": (28.0, 62.0, 50.0, -8.0), "little": CLOSED}),
     (55, "W_POL", "tres_dedos", "CM 55 — Três dedos separados com polegar aberto", None, "48", "52", "CM_W_POL", "hamfinger2345,hampinky,hamthumboutmod", {"thumb": THUMB_OUT, "index": EXT_L, "middle": EXT, "ring": EXT_R, "little": CLOSED}),
@@ -165,14 +181,14 @@ RAW_HANDSHAPES: list[tuple[int, str, str, str, str | None, str | None, str | Non
     (63, "4_ESCALA", "quatro_dedos", "CM 63 — Quatro dedos em degrau (flexão progressiva)", None, None, None, "CM_4_DEG", "hamfinger2345,hamfingercurvedmod", {"thumb": THUMB_ACROSS, "index": (12.0, 15.0, 10.0, 6.0), "middle": (24.0, 28.0, 20.0, 2.0), "ring": (38.0, 42.0, 30.0, -2.0), "little": (52.0, 55.0, 40.0, -6.0)}),
 
     # --- Família 7: Curvada / Garra (64-71) ---
-    (64, "C", "curvada_garra", "CM 64 — C (mão em C, dedos unidos curvados)", "40", "54", "59", "CM_C", "hamceeall", {"thumb": THUMB_OPPOSED, "index": CURV, "middle": CURV, "ring": CURV, "little": CURV}),
+    (64, "C", "curvada_garra", "CM 64 — C (mão em C, dedos unidos curvados)", "40", "54", "59", "CM_C", "hamceeall", {"thumb": THUMB_C_ARC, "index": CURV, "middle": CURV, "ring": CURV, "little": CURV}),
     (65, "C_ABERTA", "curvada_garra", "CM 65 — C aberta (garra de 5 dedos separados)", "41", "55", "60", "CM_5_GARRA", "hamceeall,hamfinger2345", {"thumb": (30.0, 45.0, 25.0, 30.0), "index": (35.0, 58.0, 48.0, 10.0), "middle": (35.0, 58.0, 48.0, 3.0), "ring": (35.0, 58.0, 48.0, -4.0), "little": (35.0, 58.0, 48.0, -10.0)}),
     (66, "C_PEQ", "curvada_garra", "CM 66 — C pequena (apenas indicador e polegar em C)", "42", "56", "61", "CM_C_PEQ", "hamcee12", {"thumb": THUMB_OPPOSED, "index": CURV, "middle": CLOSED, "ring": CLOSED, "little": CLOSED}),
     (67, "C_DUP", "curvada_garra", "CM 67 — C com indicador e médio curvados", None, "57", "62", "CM_C_2", "hamcee12,hamfinger23", {"thumb": THUMB_OPPOSED, "index": CURV, "middle": CURV, "ring": CLOSED, "little": CLOSED}),
     (68, "C_ABERTA_AMPLA", "curvada_garra", "CM 68 — C ampla (curvatura suave)", None, None, None, "CM_C_AMPLA", "hamceeopen", {"thumb": (22.0, 40.0, 12.0, 10.0), "index": (20.0, 30.0, 22.0, 0.0), "middle": (20.0, 30.0, 22.0, 0.0), "ring": (20.0, 30.0, 22.0, 0.0), "little": (20.0, 30.0, 22.0, 0.0)}),
     (69, "GARRA_FECH", "curvada_garra", "CM 69 — Garra tensionada (articulações distais flexionadas)", None, None, None, "CM_GARRA_T", "hamfinger2345,hamfingerhookmod", {"thumb": (25.0, 35.0, 38.0, 45.0), "index": (15.0, 72.0, 68.0, 8.0), "middle": (15.0, 72.0, 68.0, 2.0), "ring": (15.0, 72.0, 68.0, -3.0), "little": (15.0, 72.0, 68.0, -8.0)}),
     (70, "C_MEDIO", "curvada_garra", "CM 70 — C com médio destacado", None, None, None, "CM_C_MED", "hamceeall,hammiddlefinger", {"thumb": THUMB_OPPOSED, "index": (28.0, 40.0, 30.0, 4.0), "middle": (48.0, 60.0, 48.0, 0.0), "ring": (28.0, 40.0, 30.0, -4.0), "little": (28.0, 40.0, 30.0, -6.0)}),
-    (71, "C_CEDILHA", "curvada_garra", "CM 71 — Ç (base C para micro-animação tremida)", None, None, None, "CM_CEDILHA", "hamceeall", {"thumb": THUMB_OPPOSED, "index": (38.0, 52.0, 42.0, 0.0), "middle": (38.0, 52.0, 42.0, 0.0), "ring": (38.0, 52.0, 42.0, 0.0), "little": (38.0, 52.0, 42.0, 0.0)}),
+    (71, "C_CEDILHA", "curvada_garra", "CM 71 — Ç (base C para micro-animação tremida)", None, None, None, "CM_CEDILHA", "hamceeall", {"thumb": THUMB_C_ARC, "index": CURV, "middle": CURV, "ring": CURV, "little": CURV}),
 
     # --- Família 8: Pinça / Anel (72-79) ---
     (72, "O", "pinca_anel", "CM 72 — O (todos os dedos tocam o polegar em anel)", "43", "58", "63", "CM_O", "hampinchall", {"thumb": THUMB_OPPOSED, "index": PINCH, "middle": PINCH, "ring": PINCH, "little": PINCH}),
