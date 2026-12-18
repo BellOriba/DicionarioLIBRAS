@@ -1,0 +1,129 @@
+"use client";
+
+import { CAMERA_PRESETS, type CameraPresetKey, type DemoSignId } from "@libras/avatar-engine";
+import { Grid, OrbitControls, PerspectiveCamera, View } from "@react-three/drei";
+import { useThree } from "@react-three/fiber";
+import { type ComponentRef, type RefObject, useEffect, useRef } from "react";
+import * as THREE from "three";
+import { ProceduralClayAvatar } from "./ProceduralClayAvatar";
+
+type OrbitControlsHandle = ComponentRef<typeof OrbitControls>;
+
+interface CameraRigProps {
+  preset: CameraPresetKey;
+  mirrored: boolean;
+  controlsRef: RefObject<OrbitControlsHandle | null>;
+}
+
+function CameraRig({ preset, mirrored, controlsRef }: CameraRigProps) {
+  const { camera } = useThree();
+
+  useEffect(() => {
+    const effectivePreset: CameraPresetKey =
+      preset === "firstPersonRight" && mirrored
+        ? "firstPersonLeft"
+        : preset === "firstPersonLeft" && mirrored
+          ? "firstPersonRight"
+          : preset;
+
+    const cfg = CAMERA_PRESETS[effectivePreset];
+    camera.position.set(cfg.position[0], cfg.position[1], cfg.position[2]);
+    camera.lookAt(cfg.target[0], cfg.target[1], cfg.target[2]);
+
+    if (controlsRef.current) {
+      controlsRef.current.target.set(cfg.target[0], cfg.target[1], cfg.target[2]);
+      controlsRef.current.update();
+    }
+  }, [preset, mirrored, camera, controlsRef]);
+
+  return null;
+}
+
+export interface AvatarViewportProps {
+  signId: DemoSignId;
+  timeSec: number;
+  cameraPreset: CameraPresetKey;
+  mirrored: boolean;
+  highlightHands: boolean;
+  showTrail: boolean;
+  interactive?: boolean;
+  className?: string;
+  label?: string;
+}
+
+/**
+ * Isolated 3D viewport rendered inside the shared <GlobalCanvas> via Drei <View>
+ * (Scissor Test). Multiple instances on the same page share a single WebGL context.
+ */
+export function AvatarViewport({
+  signId,
+  timeSec,
+  cameraPreset,
+  mirrored,
+  highlightHands,
+  showTrail,
+  interactive = true,
+  className = "",
+  label,
+}: AvatarViewportProps) {
+  const controlsRef = useRef<OrbitControlsHandle | null>(null);
+  const hideHead = CAMERA_PRESETS[cameraPreset].hideHead;
+
+  return (
+    <div
+      className={`relative overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-xs ${className}`}
+    >
+      {label ? (
+        <span className="pointer-events-none absolute top-3 left-3 z-20 rounded-md border border-slate-200 bg-white/90 px-2.5 py-1 text-xs font-medium text-slate-700 shadow-xs backdrop-blur-xs">
+          {label}
+        </span>
+      ) : null}
+
+      <View className="h-full w-full">
+        <color attach="background" args={["#eef2f6"]} />
+        <PerspectiveCamera makeDefault fov={38} near={0.05} far={40} position={[0, 1.44, 1.75]} />
+        <CameraRig preset={cameraPreset} mirrored={mirrored} controlsRef={controlsRef} />
+
+        {/* 3-point clay studio lighting for crisp light-mode silhouette legibility */}
+        <ambientLight intensity={0.65} />
+        <directionalLight position={[2.2, 3.2, 2.5]} intensity={1.15} castShadow />
+        <directionalLight position={[-2.0, 2.0, 1.5]} intensity={0.5} color="#f8fafc" />
+        <directionalLight position={[0, 2.4, -2.5]} intensity={0.75} color="#e2e8f0" />
+
+        <ProceduralClayAvatar
+          signId={signId}
+          timeSec={timeSec}
+          hideHead={hideHead}
+          mirrored={mirrored}
+          highlightHands={highlightHands}
+          showTrail={showTrail}
+        />
+
+        <Grid
+          position={[0, 0.85, 0]}
+          args={[6, 6]}
+          cellSize={0.25}
+          cellThickness={0.5}
+          cellColor="#cbd5e1"
+          sectionSize={1}
+          sectionThickness={1}
+          sectionColor="#94a3b8"
+          fadeDistance={5}
+          infiniteGrid={false}
+        />
+
+        <OrbitControls
+          ref={controlsRef}
+          enabled={interactive}
+          enableDamping
+          dampingFactor={0.08}
+          minDistance={0.45}
+          maxDistance={3.2}
+          minPolarAngle={0.2}
+          maxPolarAngle={Math.PI * 0.85}
+          target={new THREE.Vector3(0, 1.36, 0.08)}
+        />
+      </View>
+    </div>
+  );
+}
