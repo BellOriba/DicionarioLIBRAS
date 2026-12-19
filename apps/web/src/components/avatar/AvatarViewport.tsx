@@ -93,24 +93,24 @@ export function AvatarViewport({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-xs ${className}`}
+      className={`relative overflow-hidden rounded-md border border-[var(--border-strong)] bg-[var(--bg-video-stage)] ${className}`}
     >
       {label ? (
-        <span className="pointer-events-none absolute top-3 left-3 z-20 rounded-md border border-slate-200 bg-white/90 px-2.5 py-1 text-xs font-medium text-slate-700 shadow-xs backdrop-blur-xs">
+        <span className="pointer-events-none absolute top-3 left-3 z-20 rounded-sm border border-white/15 bg-[#1a1d1b]/85 px-2.5 py-1 font-mono text-[11px] font-medium text-[#f7f4ee] backdrop-blur-xs">
           {label}
         </span>
       ) : null}
 
       <View className="h-full w-full">
-        <color attach="background" args={["#eef2f6"]} />
+        <color attach="background" args={["#1A1D1B"]} />
         <PerspectiveCamera makeDefault fov={38} near={0.05} far={40} position={[0, 1.44, 1.75]} />
         <CameraRig preset={cameraPreset} mirrored={mirrored} controlsRef={controlsRef} />
 
-        {/* 3-point clay studio lighting for crisp light-mode silhouette legibility */}
-        <ambientLight intensity={0.65} />
-        <directionalLight position={[2.2, 3.2, 2.5]} intensity={1.15} castShadow />
-        <directionalLight position={[-2.0, 2.0, 1.5]} intensity={0.5} color="#f8fafc" />
-        <directionalLight position={[0, 2.4, -2.5]} intensity={0.75} color="#e2e8f0" />
+        {/* 3-point clay studio lighting for crisp silhouette contrast on dark stage (#1A1D1B) */}
+        <ambientLight intensity={0.55} />
+        <directionalLight position={[2.2, 3.2, 2.5]} intensity={1.3} color="#fffbf5" castShadow />
+        <directionalLight position={[-2.0, 2.0, 1.5]} intensity={0.6} color="#e2ece9" />
+        <directionalLight position={[0, 2.4, -2.5]} intensity={1.0} color="#cbd5e1" />
 
         {useGlbAvatar ? (
           <Suspense
@@ -155,10 +155,10 @@ export function AvatarViewport({
           args={[6, 6]}
           cellSize={0.25}
           cellThickness={0.5}
-          cellColor="#cbd5e1"
+          cellColor="#2c312e"
           sectionSize={1}
           sectionThickness={1}
-          sectionColor="#94a3b8"
+          sectionColor="#414843"
           fadeDistance={5}
           infiniteGrid={false}
         />

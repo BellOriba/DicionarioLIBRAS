@@ -7,7 +7,7 @@ import {
   compileFingerspellingTimeline,
   normalizeFingerspellingInput,
 } from "@libras/avatar-engine";
-import Link from "next/link";
+import { Pause, Play, RotateCcw } from "lucide-react";
 import { type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FingerspellingViewport } from "../../components/avatar/FingerspellingViewport";
 
@@ -95,12 +95,10 @@ export default function DatilologiaPage() {
           }
           setPosesByCode(map);
         }
-      } catch (err) {
+      } catch {
         if (!cancelled) {
           setApiError(
-            err instanceof Error
-              ? `Não foi possível carregar as poses da API (${API_BASE_URL}): ${err.message}`
-              : "Erro ao carregar poses da API.",
+            "Não foi possível carregar as poses do alfabeto manual no momento. Tente novamente em instantes.",
           );
         }
       }
@@ -193,29 +191,17 @@ export default function DatilologiaPage() {
   const activeSegment = timeline.segments[activeSegmentIdx] ?? null;
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4">
+    <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-8 sm:px-8">
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-default)] pb-4">
         <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2 text-xs">
-            <Link href="/" className="font-medium text-blue-700 underline-offset-4 hover:underline">
-              ← Início
-            </Link>
-            <span className="text-slate-400">/</span>
-            <Link
-              href="/atlas-cm"
-              className="font-medium text-slate-600 underline-offset-4 hover:underline"
-            >
-              Atlas 79 CMs
-            </Link>
-            <span className="text-slate-400">/</span>
-            <span className="font-medium text-slate-500">Sprint 2 — Datilologia 3D</span>
-          </div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-            Treinador de Datilologia 3D (Híbrido)
+          <h1 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+            Treinador de Datilologia 3D
           </h1>
-          <p className="text-sm text-slate-600">
-            21 poses estáticas + 6 micro-animações intrínsecas (<code>H, J, K, X, Z, Ç</code>) +
-            regra de deslocamento lateral para letras dobradas (<code>RR, SS</code>).
+          <p className="text-sm text-[var(--text-secondary)]">
+            Alfabeto manual completo com letras estáticas, movimentos próprios (
+            <code className="font-mono text-xs text-[var(--text-primary)]">H, J, K, X, Z, Ç</code>)
+            e deslocamento lateral para letras dobradas (
+            <code className="font-mono text-xs text-[var(--text-primary)]">RR, SS</code>).
           </p>
         </div>
 
@@ -227,10 +213,10 @@ export default function DatilologiaPage() {
               setIsPlaying(true);
             }}
             aria-pressed={mode === "free"}
-            className={`rounded-lg border px-3.5 py-2 text-xs font-medium transition ${
+            className={`rounded border px-3.5 py-2 text-xs font-medium transition ${
               mode === "free"
-                ? "border-slate-900 bg-slate-900 text-white"
-                : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white"
+                : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
             Modo Soletrador
@@ -242,10 +228,10 @@ export default function DatilologiaPage() {
               pickNextQuizWord(quizTarget);
             }}
             aria-pressed={mode === "quiz"}
-            className={`rounded-lg border px-3.5 py-2 text-xs font-medium transition ${
+            className={`rounded border px-3.5 py-2 text-xs font-medium transition ${
               mode === "quiz"
-                ? "border-blue-700 bg-blue-700 text-white"
-                : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white"
+                : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
             Modo Treino / Quiz
@@ -256,17 +242,14 @@ export default function DatilologiaPage() {
       {apiError ? (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900"
+          className="rounded-md border border-[var(--status-error)]/30 bg-[var(--status-error)]/5 p-4 text-sm text-[var(--status-error)]"
         >
-          <p className="font-semibold">API indisponível</p>
-          <p className="mt-1 text-xs text-red-800">{apiError}</p>
-          <p className="mt-2 font-mono text-xs text-red-700">
-            Inicie o backend com: <code>make dev-api</code>.
-          </p>
+          <p className="font-semibold">Serviço indisponível</p>
+          <p className="mt-1 text-xs">{apiError}</p>
         </div>
       ) : null}
 
-      <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left: 3D Fingerspelling Viewport + Playback Controls */}
         <div className="flex flex-col gap-3 lg:col-span-7">
           <FingerspellingViewport
@@ -276,7 +259,7 @@ export default function DatilologiaPage() {
             mirrored={mirrored}
             showTrail={showTrail}
             onSegmentChange={handleSegmentChange}
-            className="h-[420px] w-full sm:h-[460px]"
+            className="h-[400px] w-full sm:h-[440px]"
             label={
               mode === "quiz" && quizStatus === "idle"
                 ? `Quiz · Observe a soletração${mirrored ? " · Canhoto" : ""}`
@@ -284,14 +267,19 @@ export default function DatilologiaPage() {
             }
           />
 
-          <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-            <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col gap-3 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] p-4">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setIsPlaying((prev) => !prev)}
-                className="rounded-lg bg-slate-900 px-4 py-1.5 text-sm font-medium text-white transition hover:bg-slate-800"
+                className="inline-flex items-center gap-1.5 rounded bg-[var(--brand-primary)] px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-[var(--brand-hover)]"
               >
-                {isPlaying ? "Pausar" : "Reproduzir"}
+                {isPlaying ? (
+                  <Pause className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                ) : (
+                  <Play className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                )}
+                <span>{isPlaying ? "Pausar" : "Reproduzir"}</span>
               </button>
               <button
                 type="button"
@@ -302,22 +290,26 @@ export default function DatilologiaPage() {
                   }
                   setIsPlaying(true);
                 }}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="inline-flex items-center gap-1 rounded border border-[var(--border-default)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)]"
               >
-                Reiniciar
+                <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                <span>Reiniciar</span>
               </button>
 
-              <fieldset className="flex items-center gap-1 border-0 p-0" aria-label="Velocidade">
+              <fieldset
+                className="ml-auto flex items-center gap-1 border-0 p-0"
+                aria-label="Velocidade"
+              >
                 {PLAYBACK_SPEEDS.map((s) => (
                   <button
                     key={s}
                     type="button"
                     onClick={() => setSpeed(s)}
                     aria-pressed={speed === s}
-                    className={`rounded-md border px-2 py-1 text-xs font-medium transition ${
+                    className={`rounded border px-2 py-1 font-mono text-xs font-medium transition ${
                       speed === s
-                        ? "border-slate-900 bg-slate-900 text-white"
-                        : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                        ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white"
+                        : "border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[var(--border-strong)]"
                     }`}
                   >
                     {s}x
@@ -338,27 +330,27 @@ export default function DatilologiaPage() {
                 setIsPlaying(false);
                 timeRef.current = Number(e.target.value);
               }}
-              className="w-full accent-blue-700"
+              className="w-full accent-[var(--brand-primary)]"
             />
 
-            <div className="flex flex-wrap items-center gap-4 border-t border-slate-100 pt-2 text-xs text-slate-700">
+            <div className="flex flex-wrap items-center gap-4 border-t border-[var(--border-default)] pt-2.5 text-xs text-[var(--text-secondary)]">
               <label className="flex cursor-pointer items-center gap-2">
                 <input
                   type="checkbox"
                   checked={mirrored}
                   onChange={(e) => setMirrored(e.target.checked)}
-                  className="accent-blue-700"
+                  className="accent-[var(--brand-primary)]"
                 />
-                <span>Modo Canhoto (scale.x = -1)</span>
+                <span>Modo Canhoto</span>
               </label>
               <label className="flex cursor-pointer items-center gap-2">
                 <input
                   type="checkbox"
                   checked={showTrail}
                   onChange={(e) => setShowTrail(e.target.checked)}
-                  className="accent-blue-700"
+                  className="accent-[var(--brand-primary)]"
                 />
-                <span>Trilha de Movimento Line2 (útil para J, Z, K, X, Ç e RR/SS)</span>
+                <span>Trilha de Movimento (J, Z, K, X, Ç e RR/SS)</span>
               </label>
             </div>
           </div>
@@ -368,15 +360,15 @@ export default function DatilologiaPage() {
         <aside className="flex flex-col gap-4 lg:col-span-5">
           {mode === "free" ? (
             <>
-              <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-                <label className="flex flex-col gap-1.5 text-xs font-medium text-slate-700">
-                  <span>Palavra ou frase para soletrar em LIBRAS</span>
+              <div className="flex flex-col gap-3 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] p-4">
+                <label className="flex flex-col gap-1.5 text-xs font-medium text-[var(--text-secondary)]">
+                  <span>Palavra ou frase para soletrar em Libras</span>
                   <input
                     type="text"
                     value={inputText}
                     onChange={(e) => setInputText(e.target.value)}
                     placeholder="Digite uma palavra (ex: CORAÇÃO, CARRO, HOJE)..."
-                    className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-blue-700 focus:bg-white focus:outline-none"
+                    className="rounded border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--brand-primary)] focus:bg-[var(--bg-surface)] focus:outline-none"
                   />
                 </label>
 
@@ -389,7 +381,7 @@ export default function DatilologiaPage() {
                         setInputText(word);
                         setIsPlaying(true);
                       }}
-                      className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-100"
+                      className="rounded-sm border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2.5 py-1 font-mono text-xs font-medium text-[var(--brand-primary)] transition hover:border-[var(--brand-primary)]"
                     >
                       {word}
                     </button>
@@ -398,8 +390,10 @@ export default function DatilologiaPage() {
               </div>
 
               {/* Letter-by-letter timeline pills */}
-              <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-                <h2 className="text-sm font-semibold text-slate-900">Sequência Ativa</h2>
+              <div className="flex flex-col gap-3 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] p-4">
+                <h2 className="font-display text-base font-semibold text-[var(--text-primary)]">
+                  Sequência Ativa
+                </h2>
                 <div className="flex flex-wrap gap-1.5">
                   {timeline.segments.map((seg) => {
                     const isActive = seg.index === activeSegmentIdx;
@@ -407,7 +401,7 @@ export default function DatilologiaPage() {
                       return (
                         <span
                           key={seg.index}
-                          className="flex h-10 w-5 items-center justify-center text-xs text-slate-400"
+                          className="flex h-10 w-5 items-center justify-center text-xs text-[var(--text-muted)]"
                         >
                           ·
                         </span>
@@ -425,12 +419,12 @@ export default function DatilologiaPage() {
                             scrubberRef.current.value = timeRef.current.toFixed(2);
                           }
                         }}
-                        className={`flex h-10 min-w-10 flex-col items-center justify-center rounded-lg border px-2 font-mono text-sm font-semibold transition ${
+                        className={`flex h-10 min-w-10 flex-col items-center justify-center rounded border px-2 font-mono text-sm font-semibold transition ${
                           isActive
-                            ? "border-blue-700 bg-blue-700 text-white"
+                            ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white"
                             : seg.isDynamic
-                              ? "border-blue-200 bg-blue-50 text-blue-900 hover:border-blue-400"
-                              : "border-slate-200 bg-slate-50 text-slate-800 hover:border-slate-300"
+                              ? "border-[var(--accent-warm)]/40 bg-[var(--accent-warm)]/10 text-[var(--accent-warm)] hover:border-[var(--accent-warm)]"
+                              : "border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[var(--border-strong)]"
                         }`}
                       >
                         <span>{seg.char}</span>
@@ -440,51 +434,53 @@ export default function DatilologiaPage() {
                 </div>
 
                 {activeSegment ? (
-                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
+                  <div className="rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] p-3 text-xs text-[var(--text-secondary)]">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono font-semibold text-slate-900">
+                      <span className="font-mono font-semibold text-[var(--text-primary)]">
                         {activeSegment.isPause ? "PAUSA" : `Letra ${activeSegment.char}`}
                       </span>
                       {activeSegment.cmCode ? (
-                        <span className="rounded bg-slate-200 px-1.5 py-0.5 font-mono text-[11px] text-slate-800">
+                        <span className="rounded-sm border border-[var(--border-default)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--text-primary)]">
                           {activeSegment.cmCode}
                         </span>
                       ) : null}
                       {activeSegment.isDynamic ? (
-                        <span className="rounded bg-blue-100 px-1.5 py-0.5 text-[11px] font-medium text-blue-800">
+                        <span className="rounded-sm bg-[var(--accent-warm)]/15 px-1.5 py-0.5 text-[11px] font-medium text-[var(--accent-warm)]">
                           Dinâmica
                         </span>
                       ) : !activeSegment.isPause ? (
-                        <span className="rounded bg-slate-200 px-1.5 py-0.5 text-[11px] font-medium text-slate-700">
+                        <span className="rounded-sm bg-[var(--bg-surface)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
                           Estática
                         </span>
                       ) : null}
                       {activeSegment.isDoubleRepeat ? (
-                        <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-medium text-amber-900">
+                        <span className="rounded-sm bg-[var(--status-warning)]/15 px-1.5 py-0.5 text-[11px] font-medium text-[var(--status-warning)]">
                           Deslocamento (dobrada)
                         </span>
                       ) : null}
                     </div>
-                    <p className="mt-1.5 text-slate-600">{activeSegment.motionNotePt}</p>
+                    <p className="mt-1.5 leading-relaxed text-[var(--text-secondary)]">
+                      {activeSegment.motionNotePt}
+                    </p>
                   </div>
                 ) : null}
               </div>
             </>
           ) : (
-            <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-              <div className="flex items-center justify-between">
-                <h2 className="text-base font-semibold text-slate-900">
-                  Treino de Leitura (Feedback 100% Visual)
+            <div className="flex flex-col gap-4 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] p-5">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="font-display text-lg font-semibold text-[var(--text-primary)]">
+                  Treino de Leitura
                 </h2>
-                <span className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs font-semibold text-slate-800">
+                <span className="rounded-sm border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--brand-primary)]">
                   Sequência: {streak}
                 </span>
               </div>
 
-              <p className="text-xs leading-relaxed text-slate-600">
+              <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
                 Observe a palavra soletrada em 3D ao lado (ajuste a velocidade se precisar) e digite
-                o que foi sinalizado. Acentos são normalizados automaticamente, mantendo o{" "}
-                <code>Ç</code>.
+                o que foi sinalizado. O feedback é 100% visual e os acentos são normalizados
+                automaticamente, mantendo o <code className="font-mono">Ç</code>.
               </p>
 
               <form onSubmit={handleQuizSubmit} className="flex flex-col gap-3">
@@ -493,19 +489,19 @@ export default function DatilologiaPage() {
                   value={quizAnswer}
                   onChange={(e) => setQuizAnswer(e.target.value)}
                   placeholder="Digite a palavra observada..."
-                  className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-blue-700 focus:bg-white focus:outline-none"
+                  className="rounded border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--brand-primary)] focus:bg-[var(--bg-surface)] focus:outline-none"
                 />
                 <div className="flex gap-2">
                   <button
                     type="submit"
-                    className="flex-1 rounded-lg bg-blue-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-800"
+                    className="flex-1 rounded bg-[var(--brand-primary)] px-4 py-2 text-sm font-medium text-white transition hover:bg-[var(--brand-hover)]"
                   >
                     Verificar Resposta
                   </button>
                   <button
                     type="button"
                     onClick={() => pickNextQuizWord(quizTarget)}
-                    className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                    className="rounded border border-[var(--border-default)] bg-[var(--bg-subtle)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)]"
                   >
                     Próxima →
                   </button>
@@ -513,14 +509,14 @@ export default function DatilologiaPage() {
               </form>
 
               {quizStatus === "correct" ? (
-                <output className="block rounded-xl border-2 border-emerald-500 bg-emerald-50 p-4 text-sm text-emerald-900">
+                <output className="block rounded-md border-2 border-[var(--status-verified)] bg-[var(--status-verified)]/10 p-4 text-sm text-[var(--status-verified)]">
                   <p className="font-semibold">Correto!</p>
                   <p className="mt-1 font-mono text-xs">
                     Palavra: <strong>{quizTarget}</strong>
                   </p>
                 </output>
               ) : quizStatus === "wrong" ? (
-                <output className="block rounded-xl border-2 border-red-500 bg-red-50 p-4 text-sm text-red-900">
+                <output className="block rounded-md border-2 border-[var(--status-error)] bg-[var(--status-error)]/10 p-4 text-sm text-[var(--status-error)]">
                   <p className="font-semibold">Ainda não foi essa — tente observar novamente</p>
                   <p className="mt-1 font-mono text-xs">
                     Sua resposta: <strong>{normalizeFingerspellingInput(quizAnswer) || "—"}</strong>{" "}

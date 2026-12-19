@@ -1,19 +1,50 @@
 import type { Metadata } from "next";
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { GlobalCanvasProvider } from "../components/avatar/GlobalCanvasProvider";
+import { SiteFooter } from "../components/layout/SiteFooter";
+import { SiteHeader } from "../components/layout/SiteHeader";
 import "./globals.css";
 
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-plus-jakarta-sans",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "DicionarioLIBRAS — 3D Phonological LIBRAS Platform",
+  title: "Sinalário Livre — Dicionário de Libras",
   description:
-    "Open-source 3D Brazilian Sign Language (LIBRAS) dictionary, handshape atlas, fingerspelling trainer, and Anki deck generator.",
+    "Dicionário de Língua Brasileira de Sinais (Libras) em 3D com busca em português, Atlas das 79 Configurações de Mão, Datilologia e transcrição fonológica.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR">
-      <body className="min-h-screen bg-slate-50 text-slate-900 antialiased">
-        <GlobalCanvasProvider>{children}</GlobalCanvasProvider>
+    <html
+      lang="pt-BR"
+      className={`${plusJakartaSans.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="flex min-h-screen flex-col bg-[var(--bg-page)] font-sans text-[var(--text-primary)] antialiased">
+        <GlobalCanvasProvider>
+          <SiteHeader />
+          <div className="flex-1">{children}</div>
+          <SiteFooter />
+        </GlobalCanvasProvider>
       </body>
     </html>
   );

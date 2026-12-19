@@ -5,8 +5,9 @@ import {
   type HandPoseMap,
   createPhonologyPreviewSampler,
 } from "@libras/avatar-engine";
-import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { CheckCircle2, Pause, Play, Search } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { AvatarViewport } from "../../components/avatar/AvatarViewport";
 
 interface SignSummary {
@@ -54,9 +55,32 @@ interface SearchResponse {
   total: number;
 }
 
+interface HandshapeOption {
+  code: string;
+  label_pt: string;
+}
+
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
-const QUICK_QUERIES = ["banco", "fui", "sabado", "auxiliar", "obrigado"] as const;
+const QUICK_QUERIES = [
+  { label: "Banco", value: "banco" },
+  { label: "Fui", value: "fui" },
+  { label: "Sábado", value: "sabado" },
+  { label: "Auxiliar", value: "auxiliar" },
+  { label: "Obrigado", value: "obrigado" },
+] as const;
+
+function toTitleCase(value: string): string {
+  return value
+    .trim()
+    .split(/\s+/)
+    .map((word) =>
+      word.length > 0
+        ? word.charAt(0).toLocaleUpperCase("pt-BR") + word.slice(1).toLocaleLowerCase("pt-BR")
+        : "",
+    )
+    .join(" ");
+}
 
 const PARAM_LABELS: Record<string, string> = {
   dominant_cm_start: "Configuração de Mão (CM)",
@@ -67,11 +91,23 @@ const PARAM_LABELS: Record<string, string> = {
   nmf_tags: "Expressão Não-Manual (ENM)",
 };
 
-export default function DicionarioPage() {
-  const [query, setQuery] = useState("");
+const REVIEW_STATUS_LABELS: Record<string, string> = {
+  verified_deaf: "Verificado",
+  verified_linguist: "Revisado",
+  draft: "Em revisão",
+};
+
+function DicionarioContent() {
+  const searchParams = useSearchParams();
+  const initialQ = searchParams.get("q") ?? "";
+  const initialSign = searchParams.get("sign");
+
+  const [query, setQuery] = useState(initialQ);
+  const [cmFilter, setCmFilter] = useState("");
   const [locationFilter, setLocationFilter] = useState("");
   const [movementFilter, setMovementFilter] = useState("");
   const [handednessFilter, setHandednessFilter] = useState("");
+  const [handshapeOptions, setHandshapeOptions] = useState<HandshapeOption[]>([]);
 
   const [results, setResults] = useState<SignSummary[]>([]);
   const [resolvedIrregulars, setResolvedIrregulars] = useState<string[]>([]);
@@ -79,7 +115,7 @@ export default function DicionarioPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const [selectedCode, setSelectedCode] = useState<string | null>(null);
+  const [selectedCode, setSelectedCode] = useState<string | null>(initialSign);
   const [detail, setDetail] = useState<SignDetail | null>(null);
   const [activeHandPose, setActiveHandPose] = useState<HandPoseMap | undefined>(undefined);
   const [notationTab, setNotationTab] = useState<"sigml" | "hamnosys" | "json">("sigml");
@@ -91,6 +127,39 @@ export default function DicionarioPage() {
   const [mirrored, setMirrored] = useState(false);
   const [showTrail, setShowTrail] = useState(true);
   const timeRef = useRef(0);
+
+  // Sync URL query params when navigating from Home or SearchBar
+  useEffect(() => {
+    const qParam = searchParams.get("q");
+    const signParam = searchParams.get("sign");
+    if (qParam !== null) {
+      setQuery(qParam);
+    }
+    if (signParam) {
+      setSelectedCode(signParam);
+    }
+  }, [searchParams]);
+
+  // Load canonical 79 handshapes for the reverse phonological CM filter
+  useEffect(() => {
+    let cancelled = false;
+    async function loadHandshapes() {
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/v1/handshapes?limit=100`);
+        if (!res.ok) return;
+        const data = (await res.json()) as { items: HandshapeOption[] };
+        if (!cancelled) {
+          setHandshapeOptions(data.items);
+        }
+      } catch {
+        // Non-blocking: search remains usable without CM list
+      }
+    }
+    loadHandshapes();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const previewSampler = useMemo(() => {
     if (!detail) {
@@ -141,6 +210,7 @@ export default function DicionarioPage() {
         setError(null);
         const params = new URLSearchParams();
         if (query.trim()) params.set("q", query.trim());
+        if (cmFilter) params.set("cm_code", cmFilter);
         if (locationFilter) params.set("location", locationFilter);
         if (movementFilter) params.set("movement", movementFilter);
         if (handednessFilter) params.set("handedness", handednessFilter);
@@ -154,19 +224,20 @@ export default function DicionarioPage() {
           setResults(data.items);
           setResolvedIrregulars(data.resolved_irregular_lemmas);
           setTotal(data.total);
-          if (data.items.length > 0 && !data.items.some((i) => i.variant_code === selectedCode)) {
-            setSelectedCode(data.items[0]?.variant_code ?? null);
-          } else if (data.items.length === 0) {
-            setSelectedCode(null);
+          setSelectedCode((prev) => {
+            if (prev && data.items.some((item) => item.variant_code === prev)) {
+              return prev;
+            }
+            return data.items[0]?.variant_code ?? null;
+          });
+          if (data.items.length === 0) {
             setDetail(null);
           }
         }
-      } catch (err) {
+      } catch {
         if (!cancelled) {
           setError(
-            err instanceof Error
-              ? `Não foi possível consultar a API (${API_BASE_URL}): ${err.message}`
-              : "Erro ao consultar o dicionário.",
+            "Serviço de consulta temporariamente indisponível. Tente novamente em instantes.",
           );
         }
       } finally {
@@ -181,7 +252,7 @@ export default function DicionarioPage() {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [query, locationFilter, movementFilter, handednessFilter, selectedCode]);
+  }, [query, cmFilter, locationFilter, movementFilter, handednessFilter]);
 
   useEffect(() => {
     if (!selectedCode) {
@@ -213,83 +284,82 @@ export default function DicionarioPage() {
     };
   }, [selectedCode]);
 
+  const hasActiveFilters = Boolean(
+    query.trim() || cmFilter || locationFilter || movementFilter || handednessFilter,
+  );
+
   return (
-    <main className="mx-auto flex min-h-screen max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2 text-xs">
-            <Link href="/" className="font-medium text-blue-700 underline-offset-4 hover:underline">
-              ← Início
-            </Link>
-            <span className="text-slate-400">/</span>
-            <Link
-              href="/atlas-cm"
-              className="font-medium text-slate-600 underline-offset-4 hover:underline"
-            >
-              Atlas 79 CMs
-            </Link>
-            <span className="text-slate-400">/</span>
-            <Link
-              href="/datilologia"
-              className="font-medium text-slate-600 underline-offset-4 hover:underline"
-            >
-              Datilologia
-            </Link>
-            <span className="text-slate-400">/</span>
-            <span className="font-medium text-slate-500">Sprint 3 — Dicionário</span>
-          </div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-            Dicionário Fonológico & Semântico de LIBRAS
-          </h1>
-          <p className="text-sm text-slate-600">
-            Busca em português com desambiguação de acepções, verbos irregulares, busca reversa
-            fonológica, Pares Mínimos exatos e notação determinística HamNoSys / SiGML.
-          </p>
-        </div>
+    <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-8 sm:px-8">
+      <header className="flex flex-col gap-1 border-b border-[var(--border-default)] pb-4">
+        <h1 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+          Dicionário de Libras
+        </h1>
+        <p className="text-sm text-[var(--text-secondary)]">
+          Pesquisa em português com resolução de verbos irregulares, filtros fonológicos reversos,
+          Pares Mínimos e transcrição em HamNoSys e SiGML.
+        </p>
       </header>
 
       {error ? (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900"
+          className="rounded-md border border-[var(--status-error)]/30 bg-[var(--status-error)]/5 p-4 text-sm text-[var(--status-error)]"
         >
-          <p className="font-semibold">API indisponível</p>
-          <p className="mt-1 text-xs text-red-800">{error}</p>
-          <p className="mt-2 font-mono text-xs text-red-700">
-            Inicie com: <code>make dev-api</code> e popule sinais de exemplo com{" "}
-            <code>make db-seed-signs</code>.
-          </p>
+          <p className="font-semibold">Consulta indisponível</p>
+          <p className="mt-1 text-xs">{error}</p>
         </div>
       ) : null}
 
       {/* Search & Reverse Phonological Filters */}
-      <section className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-        <div className="flex flex-wrap items-center gap-3">
+      <section className="flex flex-col gap-3 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] p-4">
+        <div className="flex h-12 items-center rounded border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 transition focus-within:border-[var(--brand-primary)] focus-within:bg-[var(--bg-surface)] focus-within:ring-2 focus-within:ring-[var(--brand-primary)]/15">
+          <Search
+            className="mr-2.5 h-4 w-4 shrink-0 text-[var(--text-muted)]"
+            strokeWidth={1.5}
+            aria-hidden="true"
+          />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar em português (ex: banco, fui, sabado, auxiliar, obrigado)..."
-            className="min-w-64 flex-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:bg-white focus:outline-none"
+            aria-label="Buscar sinal em português"
+            className="h-full w-full bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
           />
+        </div>
+
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          <select
+            aria-label="Configuração de Mão"
+            value={cmFilter}
+            onChange={(e) => setCmFilter(e.target.value)}
+            className="rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--brand-primary)] focus:outline-none"
+          >
+            <option value="">Configuração de Mão: Todas</option>
+            {handshapeOptions.map((hs) => (
+              <option key={hs.code} value={hs.code}>
+                {hs.code} — {hs.label_pt}
+              </option>
+            ))}
+          </select>
 
           <select
             aria-label="Ponto de Articulação"
             value={locationFilter}
             onChange={(e) => setLocationFilter(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-700"
+            className="rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--brand-primary)] focus:outline-none"
           >
-            <option value="">PA: Todos</option>
-            <option value="testa">PA: Testa</option>
-            <option value="boca">PA: Boca</option>
-            <option value="espaco_neutro">PA: Espaço Neutro</option>
+            <option value="">Ponto de Articulação: Todos</option>
+            <option value="testa">Ponto de Articulação: Testa</option>
+            <option value="boca">Ponto de Articulação: Boca</option>
+            <option value="espaco_neutro">Ponto de Articulação: Espaço Neutro</option>
           </select>
 
           <select
             aria-label="Movimento"
             value={movementFilter}
             onChange={(e) => setMovementFilter(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-700"
+            className="rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--brand-primary)] focus:outline-none"
           >
             <option value="">Movimento: Todos</option>
             <option value="retilineo">Retilíneo</option>
@@ -301,7 +371,7 @@ export default function DicionarioPage() {
             aria-label="Mãos"
             value={handednessFilter}
             onChange={(e) => setHandednessFilter(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-700"
+            className="rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--brand-primary)] focus:outline-none"
           >
             <option value="">Mãos: Todas</option>
             <option value="one_hand">1 Mão</option>
@@ -311,29 +381,47 @@ export default function DicionarioPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-slate-500">Testes rápidos:</span>
+          <span className="text-[var(--text-muted)]">Consultas rápidas:</span>
           {QUICK_QUERIES.map((term) => (
             <button
-              key={term}
+              key={term.value}
               type="button"
               onClick={() => {
-                setQuery(term);
+                setQuery(term.value);
+                setCmFilter("");
                 setLocationFilter("");
                 setMovementFilter("");
                 setHandednessFilter("");
               }}
-              className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-medium text-slate-700 hover:bg-slate-100"
+              className="rounded-sm border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2.5 py-1 font-medium text-[var(--brand-primary)] transition hover:border-[var(--brand-primary)]"
             >
-              {term}
+              {term.label}
             </button>
           ))}
 
+          {hasActiveFilters ? (
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setCmFilter("");
+                setLocationFilter("");
+                setMovementFilter("");
+                setHandednessFilter("");
+              }}
+              className="rounded-sm px-2 py-1 text-[var(--accent-warm)] underline-offset-4 hover:underline"
+            >
+              Limpar filtros
+            </button>
+          ) : null}
+
           {resolvedIrregulars.length > 0 ? (
-            <span className="ml-auto rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1 font-medium text-blue-900">
-              Forma irregular resolvida: <code>{resolvedIrregulars.join(", ")}</code>
+            <span className="ml-auto rounded-sm border border-[var(--brand-primary)]/25 bg-[var(--brand-primary)]/10 px-2.5 py-1 font-medium text-[var(--brand-primary)]">
+              Forma irregular resolvida:{" "}
+              <code className="font-mono">{resolvedIrregulars.join(", ")}</code>
             </span>
           ) : (
-            <span className="ml-auto font-mono text-slate-500">
+            <span className="ml-auto font-mono text-[var(--text-muted)]">
               {loading ? "Buscando..." : `${total} resultado(s)`}
             </span>
           )}
@@ -341,7 +429,7 @@ export default function DicionarioPage() {
       </section>
 
       {/* Results List + Detailed Entry View */}
-      <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="flex flex-col gap-2.5 lg:col-span-5">
           {results.map((item) => {
             const isSelected = item.variant_code === selectedCode;
@@ -350,29 +438,34 @@ export default function DicionarioPage() {
                 key={item.variant_code}
                 type="button"
                 onClick={() => setSelectedCode(item.variant_code)}
-                className={`flex flex-col gap-1.5 rounded-xl border p-4 text-left transition ${
+                className={`flex flex-col gap-1.5 rounded-md border p-4 text-left transition ${
                   isSelected
-                    ? "border-blue-700 bg-blue-50/70"
-                    : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
+                    ? "border-[var(--brand-primary)] border-l-4 bg-[var(--bg-surface)]"
+                    : "border-[var(--border-default)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]/50"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-base font-semibold text-slate-900">
-                    {item.primary_lemma ?? item.gloss}
+                  <span className="font-display text-lg font-semibold text-[var(--text-primary)]">
+                    {toTitleCase(item.primary_lemma ?? item.gloss)}
                   </span>
-                  <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700">
-                    {item.gloss}
-                  </span>
+                  {item.primary_lemma &&
+                  item.primary_lemma.toLowerCase() !== item.gloss.toLowerCase() ? (
+                    <span className="rounded-sm bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--brand-primary)]">
+                      {item.gloss}
+                    </span>
+                  ) : null}
                 </div>
-                <p className="text-xs leading-relaxed text-slate-600">{item.definition_pt}</p>
+                <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                  {item.definition_pt}
+                </p>
                 <div className="mt-1 flex flex-wrap gap-1.5 text-[11px]">
-                  <span className="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-slate-700">
+                  <span className="rounded-sm border border-[var(--border-default)] bg-[var(--bg-page)] px-1.5 py-0.5 font-mono text-[var(--text-primary)]">
                     {item.dominant_cm_code}
                   </span>
-                  <span className="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-slate-600">
-                    PA: {item.location_primary}
+                  <span className="rounded-sm border border-[var(--border-default)] bg-[var(--bg-page)] px-1.5 py-0.5 text-[var(--text-secondary)]">
+                    Ponto de Articulação: {item.location_primary}
                   </span>
-                  <span className="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-slate-600">
+                  <span className="rounded-sm border border-[var(--border-default)] bg-[var(--bg-page)] px-1.5 py-0.5 text-[var(--text-secondary)]">
                     {item.grammatical_cat}
                   </span>
                 </div>
@@ -381,7 +474,7 @@ export default function DicionarioPage() {
           })}
 
           {!loading && results.length === 0 ? (
-            <div className="rounded-xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500">
+            <div className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] p-6 text-center text-sm text-[var(--text-secondary)]">
               Nenhum sinal encontrado com esses filtros.
             </div>
           ) : null}
@@ -392,7 +485,7 @@ export default function DicionarioPage() {
           {detail ? (
             <>
               {/* Integrated 3D Sign Player */}
-              <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-white p-3 shadow-xs">
+              <div className="flex flex-col gap-3 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] p-3">
                 <AvatarViewport
                   signId="OBRIGADO"
                   customSampler={previewSampler}
@@ -403,15 +496,20 @@ export default function DicionarioPage() {
                   highlightHands={false}
                   showTrail={showTrail}
                   className="h-72 w-full sm:h-80"
-                  label={`${detail.gloss} · ${detail.dominant_cm_code} · PA: ${detail.location_primary}${mirrored ? " · Canhoto" : ""}`}
+                  label={`${toTitleCase(detail.primary_lemma ?? detail.gloss)} · ${detail.dominant_cm_code} · Ponto de Articulação: ${detail.location_primary}${mirrored ? " · Canhoto" : ""}`}
                 />
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <button
                     type="button"
                     onClick={() => setIsPlaying((prev) => !prev)}
-                    className="rounded-md bg-slate-900 px-3 py-1.5 font-medium text-white hover:bg-slate-800"
+                    className="inline-flex items-center gap-1.5 rounded bg-[var(--brand-primary)] px-3 py-1.5 font-medium text-white transition hover:bg-[var(--brand-hover)]"
                   >
-                    {isPlaying ? "Pausar" : "Reproduzir"}
+                    {isPlaying ? (
+                      <Pause className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    ) : (
+                      <Play className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    )}
+                    <span>{isPlaying ? "Pausar" : "Reproduzir"}</span>
                   </button>
 
                   {([0.5, 1, 1.5] as const).map((s) => (
@@ -419,10 +517,10 @@ export default function DicionarioPage() {
                       key={s}
                       type="button"
                       onClick={() => setSpeed(s)}
-                      className={`rounded-md border px-2 py-1 font-medium ${
+                      className={`rounded border px-2 py-1 font-mono font-medium transition ${
                         speed === s
-                          ? "border-slate-900 bg-slate-900 text-white"
-                          : "border-slate-200 bg-slate-50 text-slate-700"
+                          ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white"
+                          : "border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[var(--border-strong)]"
                       }`}
                     >
                       {s}x
@@ -441,30 +539,30 @@ export default function DicionarioPage() {
                         key={presetKey}
                         type="button"
                         onClick={() => setCameraPreset(presetKey)}
-                        className={`rounded-md border px-2 py-1 font-medium ${
+                        className={`rounded border px-2 py-1 font-medium transition ${
                           cameraPreset === presetKey
-                            ? "border-blue-700 bg-blue-50 text-blue-900"
-                            : "border-slate-200 bg-slate-50 text-slate-700"
+                            ? "border-[var(--brand-primary)] bg-[var(--brand-primary)]/10 text-[var(--brand-primary)]"
+                            : "border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                         }`}
                       >
                         {presetLabel}
                       </button>
                     ))}
-                    <label className="flex cursor-pointer items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-slate-700">
+                    <label className="flex cursor-pointer items-center gap-1 rounded border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2 py-1 text-[var(--text-primary)]">
                       <input
                         type="checkbox"
                         checked={mirrored}
                         onChange={(e) => setMirrored(e.target.checked)}
-                        className="accent-blue-700"
+                        className="accent-[var(--brand-primary)]"
                       />
                       <span>Canhoto</span>
                     </label>
-                    <label className="flex cursor-pointer items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-slate-700">
+                    <label className="flex cursor-pointer items-center gap-1 rounded border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2 py-1 text-[var(--text-primary)]">
                       <input
                         type="checkbox"
                         checked={showTrail}
                         onChange={(e) => setShowTrail(e.target.checked)}
-                        className="accent-blue-700"
+                        className="accent-[var(--brand-primary)]"
                       />
                       <span>Trilha</span>
                     </label>
@@ -472,57 +570,90 @@ export default function DicionarioPage() {
                 </div>
               </div>
 
-              <article className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-                <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">
+              {/* Lexicographic Entry Card */}
+              <article className="flex flex-col gap-4 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] p-5">
+                <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-default)] pb-3">
                   <div>
-                    <div className="flex items-center gap-2">
-                      <h2 className="text-xl font-semibold text-slate-900">
-                        {detail.primary_lemma ?? detail.gloss}
+                    <div className="flex items-baseline gap-2.5">
+                      <h2 className="font-display text-2xl font-bold text-[var(--text-primary)]">
+                        {toTitleCase(detail.primary_lemma ?? detail.gloss)}
                       </h2>
-                      <span className="rounded bg-slate-900 px-2 py-0.5 font-mono text-xs font-medium text-white">
-                        {detail.gloss}
+                      {detail.primary_lemma &&
+                      detail.primary_lemma.toLowerCase() !== detail.gloss.toLowerCase() ? (
+                        <span className="rounded-sm bg-[var(--brand-primary)] px-2 py-0.5 font-mono text-xs font-medium text-white">
+                          {detail.gloss}
+                        </span>
+                      ) : null}
+                    </div>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-x-1 gap-y-1 text-xs text-[var(--text-secondary)]">
+                      <span>Sinônimos:</span>
+                      {detail.lemmas.map((lemma, idx) => (
+                        <span key={lemma}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setQuery(lemma);
+                              setCmFilter("");
+                              setLocationFilter("");
+                              setMovementFilter("");
+                              setHandednessFilter("");
+                            }}
+                            className="font-medium text-[var(--brand-primary)] underline-offset-4 hover:underline"
+                          >
+                            {toTitleCase(lemma)}
+                          </button>
+                          {idx < detail.lemmas.length - 1 ? <span>,</span> : null}
+                        </span>
+                      ))}
+                      <span>· Classe:</span>
+                      <span className="font-medium text-[var(--text-primary)]">
+                        {toTitleCase(detail.grammatical_cat)}
+                      </span>
+                      <span>· Regiões:</span>
+                      <span className="font-mono text-[var(--text-primary)]">
+                        {detail.regions.join(", ")}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs text-slate-500">
-                      Sinônimos / Lemas: {detail.lemmas.join(", ")} · Classe:{" "}
-                      <code>{detail.grammatical_cat}</code> · Regiões:{" "}
-                      <code>{detail.regions.join(", ")}</code>
-                    </p>
                   </div>
-                  <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-900">
-                    {detail.review_status}
+                  <span className="inline-flex items-center gap-1 rounded-sm border border-[var(--status-verified)]/30 bg-[var(--status-verified)]/10 px-2.5 py-1 text-xs font-medium text-[var(--status-verified)]">
+                    <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    {REVIEW_STATUS_LABELS[detail.review_status] ?? detail.review_status}
                   </span>
                 </div>
 
-                <p className="text-sm leading-relaxed text-slate-800">{detail.definition_pt}</p>
+                <p className="text-sm leading-relaxed text-[var(--text-primary)]">
+                  {detail.definition_pt}
+                </p>
 
                 {detail.iconicity_note ? (
-                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
-                    <strong className="text-slate-900">Nota de Iconicidade / Estrutura:</strong>{" "}
+                  <div className="rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] p-3 text-xs leading-relaxed text-[var(--text-secondary)]">
+                    <strong className="font-semibold text-[var(--text-primary)]">
+                      Nota de Iconicidade / Estrutura:
+                    </strong>{" "}
                     {detail.iconicity_note}
                   </div>
                 ) : null}
 
                 {detail.usage_examples.length > 0 ? (
                   <div className="flex flex-col gap-1.5">
-                    <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    <h3 className="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
                       Exemplos de Uso
                     </h3>
                     {detail.usage_examples.map((ex, idx) => (
                       <div
                         key={`${detail.variant_code}-ex-${idx}`}
-                        className="rounded-lg border border-slate-100 bg-slate-50 p-2.5 text-xs"
+                        className="rounded-md border border-[var(--border-default)] bg-[var(--bg-page)] p-2.5 text-xs"
                       >
-                        <p className="text-slate-800">{ex.pt}</p>
-                        <p className="mt-0.5 font-mono text-blue-800">{ex.gloss}</p>
+                        <p className="text-[var(--text-primary)]">{ex.pt}</p>
+                        <p className="mt-0.5 font-mono text-[var(--brand-primary)]">{ex.gloss}</p>
                       </div>
                     ))}
                   </div>
                 ) : null}
 
                 {/* Exact Minimal Pairs */}
-                <div className="flex flex-col gap-2 border-t border-slate-100 pt-3">
-                  <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <div className="flex flex-col gap-2 border-t border-[var(--border-default)] pt-3">
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
                     Pares Mínimos Exatos (1 parâmetro distinto)
                   </h3>
                   {detail.minimal_pairs.length > 0 ? (
@@ -532,54 +663,69 @@ export default function DicionarioPage() {
                           key={mp.variant_code}
                           type="button"
                           onClick={() => setSelectedCode(mp.variant_code)}
-                          className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-left text-xs transition hover:border-blue-400"
+                          className="rounded-md border border-[var(--accent-warm)]/35 bg-[var(--accent-warm)]/5 px-3 py-2 text-left text-xs transition hover:border-[var(--accent-warm)]"
                         >
-                          <p className="font-semibold text-blue-950">
-                            {mp.primary_lemma ?? mp.gloss}{" "}
-                            <span className="font-mono text-[11px] text-blue-700">
-                              ({mp.gloss})
-                            </span>
+                          <p className="font-display text-sm font-semibold text-[var(--text-primary)]">
+                            {toTitleCase(mp.primary_lemma ?? mp.gloss)}
+                            {mp.primary_lemma &&
+                            mp.primary_lemma.toLowerCase() !== mp.gloss.toLowerCase() ? (
+                              <span className="ml-1 font-mono text-[11px] font-normal text-[var(--accent-warm)]">
+                                ({mp.gloss})
+                              </span>
+                            ) : null}
                           </p>
-                          <p className="mt-0.5 text-[11px] text-blue-800">
+                          <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
                             {PARAM_LABELS[mp.differing_parameter] ?? mp.differing_parameter}:{" "}
-                            <code>{mp.source_value}</code> → <code>{mp.target_value}</code>
+                            <code className="font-mono text-[var(--text-primary)]">
+                              {mp.source_value}
+                            </code>{" "}
+                            →{" "}
+                            <code className="font-mono text-[var(--text-primary)]">
+                              {mp.target_value}
+                            </code>
                           </p>
                         </button>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[var(--text-muted)]">
                       Nenhum par mínimo exato cadastrado no catálogo atual para esta variante.
                     </p>
                   )}
                 </div>
               </article>
 
-              {/* Academic Notation Inspector (SiGML / HamNoSys / JSON v1.1) */}
-              <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-semibold text-slate-900">
-                    Notação Fonológica Determinística
+              {/* Academic Notation Inspector (SiGML / HamNoSys) */}
+              <div className="flex flex-col gap-3 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-display text-base font-semibold text-[var(--text-primary)]">
+                    Transcrição Fonológica
                   </h3>
                   <div className="flex gap-1 text-xs">
-                    {(["sigml", "hamnosys", "json"] as const).map((tab) => (
+                    {(
+                      [
+                        ["sigml", "SiGML"],
+                        ["hamnosys", "HamNoSys"],
+                        ["json", "Parâmetros"],
+                      ] as const
+                    ).map(([tab, tabLabel]) => (
                       <button
                         key={tab}
                         type="button"
                         onClick={() => setNotationTab(tab)}
-                        className={`rounded-md border px-2.5 py-1 font-medium uppercase ${
+                        className={`rounded border px-2.5 py-1 text-xs font-medium transition ${
                           notationTab === tab
-                            ? "border-slate-900 bg-slate-900 text-white"
-                            : "border-slate-200 bg-slate-50 text-slate-700"
+                            ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white"
+                            : "border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                         }`}
                       >
-                        {tab}
+                        {tabLabel}
                       </button>
                     ))}
                   </div>
                 </div>
 
-                <pre className="max-h-72 overflow-auto rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-800">
+                <pre className="max-h-72 overflow-auto rounded-md border border-[var(--border-default)] bg-[var(--bg-page)] p-3 font-mono text-xs text-[var(--text-primary)]">
                   {notationTab === "sigml"
                     ? detail.sigml_xml
                     : notationTab === "hamnosys"
@@ -589,12 +735,29 @@ export default function DicionarioPage() {
               </div>
             </>
           ) : (
-            <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
-              Selecione um sinal à esquerda para visualizar definição, Pares Mínimos e SiGML.
+            <div className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] p-8 text-center text-sm text-[var(--text-secondary)]">
+              Selecione um sinal à esquerda para visualizar a animação 3D, definição, Pares Mínimos
+              e notação SiGML.
             </div>
           )}
         </div>
       </section>
     </main>
+  );
+}
+
+export default function DicionarioPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-8 sm:px-8">
+          <div className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] p-8 text-sm text-[var(--text-secondary)]">
+            Carregando dicionário...
+          </div>
+        </main>
+      }
+    >
+      <DicionarioContent />
+    </Suspense>
   );
 }

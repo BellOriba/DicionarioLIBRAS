@@ -1,7 +1,7 @@
 "use client";
 
 import type { HandPoseMap } from "@libras/avatar-engine";
-import Link from "next/link";
+import { Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { HandshapeStudioViewport } from "../../components/avatar/HandshapeStudioViewport";
 
@@ -41,42 +41,59 @@ function HandshapeMetadataCard({
   badge: string;
 }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+    <div className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] p-4">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <span className="text-xs font-medium text-blue-700">{badge}</span>
-          <h2 className="text-base font-semibold text-slate-900">{item.label_pt}</h2>
-          <p className="font-mono text-xs text-slate-500">{item.code}</p>
+          <span className="font-mono text-[11px] font-medium uppercase tracking-wide text-[var(--brand-primary)]">
+            {badge}
+          </span>
+          <h2 className="font-display text-lg font-semibold text-[var(--text-primary)]">
+            {item.label_pt}
+          </h2>
+          <p className="font-mono text-xs text-[var(--text-muted)]">{item.code}</p>
         </div>
-        <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-700">
+        <span className="rounded-sm border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-medium text-[var(--text-secondary)]">
           {FAMILY_LABELS[item.family] ?? item.family}
         </span>
       </div>
 
-      <dl className="mt-3 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3 text-xs sm:grid-cols-3">
+      <dl className="mt-3 grid grid-cols-2 gap-2 border-t border-[var(--border-default)] pt-3 text-xs sm:grid-cols-3">
         <div>
-          <dt className="text-slate-500">Faria-Nascimento (79)</dt>
-          <dd className="font-mono font-medium text-slate-900">{item.ref_faria_79 ?? "—"}</dd>
+          <dt className="text-[var(--text-muted)]">Faria-Nascimento (79)</dt>
+          <dd className="font-mono font-medium text-[var(--text-primary)]">
+            {item.ref_faria_79 ?? "—"}
+          </dd>
         </div>
         <div>
-          <dt className="text-slate-500">Ferreira-Brito (46)</dt>
-          <dd className="font-mono font-medium text-slate-900">{item.ref_brito_46 ?? "—"}</dd>
+          <dt className="text-[var(--text-muted)]">Ferreira-Brito (46)</dt>
+          <dd className="font-mono font-medium text-[var(--text-primary)]">
+            {item.ref_brito_46 ?? "—"}
+          </dd>
         </div>
         <div>
-          <dt className="text-slate-500">Pimenta (61)</dt>
-          <dd className="font-mono font-medium text-slate-900">{item.ref_pimenta_61 ?? "—"}</dd>
+          <dt className="text-[var(--text-muted)]">Pimenta (61)</dt>
+          <dd className="font-mono font-medium text-[var(--text-primary)]">
+            {item.ref_pimenta_61 ?? "—"}
+          </dd>
         </div>
         <div>
-          <dt className="text-slate-500">Tanya Felipe (64)</dt>
-          <dd className="font-mono font-medium text-slate-900">{item.ref_felipe_64 ?? "—"}</dd>
+          <dt className="text-[var(--text-muted)]">Tanya Felipe (64)</dt>
+          <dd className="font-mono font-medium text-[var(--text-primary)]">
+            {item.ref_felipe_64 ?? "—"}
+          </dd>
         </div>
         <div>
-          <dt className="text-slate-500">SignBank UFSC</dt>
-          <dd className="font-mono font-medium text-slate-900">{item.ref_signbank_ufsc ?? "—"}</dd>
+          <dt className="text-[var(--text-muted)]">SignBank UFSC</dt>
+          <dd className="font-mono font-medium text-[var(--text-primary)]">
+            {item.ref_signbank_ufsc ?? "—"}
+          </dd>
         </div>
         <div>
-          <dt className="text-slate-500">HamNoSys</dt>
-          <dd className="truncate font-mono text-slate-800" title={item.hamnosys_symbol}>
+          <dt className="text-[var(--text-muted)]">HamNoSys</dt>
+          <dd
+            className="truncate font-mono text-[var(--text-primary)]"
+            title={item.hamnosys_symbol}
+          >
             {item.hamnosys_symbol}
           </dd>
         </div>
@@ -116,12 +133,10 @@ export default function AtlasCMPage() {
           setSelectedA(data.items[0] ?? null);
           setSelectedB(data.items[10] ?? data.items[1] ?? null);
         }
-      } catch (err) {
+      } catch {
         if (!cancelled) {
           setError(
-            err instanceof Error
-              ? `Não foi possível conectar à API (${API_BASE_URL}): ${err.message}`
-              : "Erro ao carregar Configurações de Mão.",
+            "Não foi possível carregar o catálogo de Configurações de Mão no momento. Tente novamente em instantes.",
           );
         }
       } finally {
@@ -165,50 +180,36 @@ export default function AtlasCMPage() {
   };
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4">
+    <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-8 sm:px-8">
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-default)] pb-4">
         <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2 text-xs">
-            <Link href="/" className="font-medium text-blue-700 underline-offset-4 hover:underline">
-              ← Início
-            </Link>
-            <span className="text-slate-400">/</span>
-            <Link
-              href="/player"
-              className="font-medium text-slate-600 underline-offset-4 hover:underline"
-            >
-              Player 3D
-            </Link>
-            <span className="text-slate-400">/</span>
-            <span className="font-medium text-slate-500">Sprint 2 — Atlas 3D</span>
-          </div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)]">
             Atlas das 79 Configurações de Mão (CM)
           </h1>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-[var(--text-secondary)]">
             Inventário canônico (Faria-Nascimento 79) com mapeamento cruzado (Brito 46, Pimenta 61,
-            Felipe 64, SignBank UFSC) e visualização 3D giratória alimentada pelo PostgreSQL.
+            Felipe 64, SignBank UFSC) e inspeção 3D interativa.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 text-xs">
-          <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-slate-700">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <label className="flex cursor-pointer items-center gap-2 rounded border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-2 text-[var(--text-primary)]">
             <input
               type="checkbox"
               checked={mirrored}
               onChange={(e) => setMirrored(e.target.checked)}
-              className="accent-blue-700"
+              className="accent-[var(--brand-primary)]"
             />
             <span>Modo Canhoto</span>
           </label>
-          <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-slate-700">
+          <label className="flex cursor-pointer items-center gap-2 rounded border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-2 text-[var(--text-primary)]">
             <input
               type="checkbox"
               checked={compareMode}
               onChange={(e) => setCompareMode(e.target.checked)}
-              className="accent-blue-700"
+              className="accent-[var(--brand-primary)]"
             />
-            <span>Comparar Lado a Lado (A vs B)</span>
+            <span>Comparar (A vs B)</span>
           </label>
         </div>
       </header>
@@ -216,14 +217,10 @@ export default function AtlasCMPage() {
       {error ? (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900"
+          className="rounded-md border border-[var(--status-error)]/30 bg-[var(--status-error)]/5 p-4 text-sm text-[var(--status-error)]"
         >
-          <p className="font-semibold">API indisponível</p>
-          <p className="mt-1 text-xs text-red-800">{error}</p>
-          <p className="mt-2 font-mono text-xs text-red-700">
-            Inicie o backend com: <code>make dev-api</code> (e garanta o seed com{" "}
-            <code>make db-seed-handshapes</code>).
-          </p>
+          <p className="font-semibold">Catálogo indisponível</p>
+          <p className="mt-1 text-xs">{error}</p>
         </div>
       ) : null}
 
@@ -253,28 +250,30 @@ export default function AtlasCMPage() {
               <HandshapeMetadataCard item={selectedB} badge="Configuração B" />
             </div>
           ) : (
-            <div className="flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-5">
+            <div className="flex flex-col justify-between gap-3 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 lg:col-span-5">
               <div>
-                <h2 className="text-sm font-semibold text-slate-900">Como usar o Atlas 3D</h2>
-                <ul className="mt-2 space-y-2 text-xs leading-relaxed text-slate-600">
+                <h2 className="font-display text-base font-semibold text-[var(--text-primary)]">
+                  Como usar o Atlas 3D
+                </h2>
+                <ul className="mt-2.5 space-y-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                   <li>
-                    • <strong>Gire a mão em 360°</strong> arrastando no viewport e use o scroll para
-                    zoom nos dedos.
+                    • <strong className="text-[var(--text-primary)]">Gire a mão em 360°</strong>{" "}
+                    arrastando no viewport e use o scroll para zoom nos dedos.
                   </li>
                   <li>
-                    • Ative <strong>Comparar Lado a Lado</strong> para inspecionar pares mínimos de
-                    CM simultaneamente no mesmo contexto WebGL.
+                    • Ative{" "}
+                    <strong className="text-[var(--text-primary)]">Comparar (A vs B)</strong> para
+                    inspecionar pares mínimos de Configurações de Mão lado a lado em 3D.
                   </li>
                   <li>
-                    • Use o <strong>Modo Canhoto</strong> para espelhar instantaneamente a mão
-                    dominante.
+                    • Use o <strong className="text-[var(--text-primary)]">Modo Canhoto</strong>{" "}
+                    para espelhar instantaneamente a mão dominante.
                   </li>
                 </ul>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
-                <p className="font-medium text-slate-800">
-                  Total carregado do PostgreSQL: <span className="font-mono">{items.length}</span>{" "}
-                  CMs
+              <div className="rounded-md border border-[var(--border-default)] bg-[var(--bg-subtle)] p-3 text-xs text-[var(--text-secondary)]">
+                <p className="font-medium text-[var(--text-primary)]">
+                  Total carregado do catálogo: <span className="font-mono">{items.length}</span> CMs
                 </p>
                 <p className="mt-1">
                   Exibindo <span className="font-mono">{filteredItems.length}</span> resultados com
@@ -285,32 +284,40 @@ export default function AtlasCMPage() {
           )}
         </section>
       ) : loading ? (
-        <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
+        <div className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] p-8 text-center text-sm text-[var(--text-secondary)]">
           Carregando inventário das 79 Configurações de Mão...
         </div>
       ) : null}
 
       {/* Filter & Search Bar */}
-      <section className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+      <section className="flex flex-col gap-3 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] p-4">
         <div className="flex flex-wrap items-center gap-3">
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Buscar por código, nome, HamNoSys ou referência (ex: CM_26, L, hamflathand)..."
-            className="min-w-64 flex-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:bg-white focus:outline-none"
-          />
+          <div className="flex h-11 min-w-64 flex-1 items-center rounded border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 transition focus-within:border-[var(--brand-primary)] focus-within:bg-[var(--bg-surface)] focus-within:ring-2 focus-within:ring-[var(--brand-primary)]/15">
+            <Search
+              className="mr-2.5 h-4 w-4 shrink-0 text-[var(--text-muted)]"
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Buscar por código, nome, HamNoSys ou referência (ex: CM_26, L, hamflathand)..."
+              aria-label="Filtrar configurações de mão"
+              className="h-full w-full bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
+            />
+          </div>
 
           {compareMode ? (
-            <div className="flex items-center gap-1 text-xs">
-              <span className="text-slate-500">Ao clicar, preencher:</span>
+            <div className="flex items-center gap-1.5 text-xs">
+              <span className="text-[var(--text-muted)]">Ao clicar, preencher:</span>
               <button
                 type="button"
                 onClick={() => setActiveSlot("A")}
-                className={`rounded-md border px-2.5 py-1 font-medium ${
+                className={`rounded border px-2.5 py-1 font-medium transition ${
                   activeSlot === "A"
-                    ? "border-blue-700 bg-blue-50 text-blue-900"
-                    : "border-slate-200 bg-white text-slate-700"
+                    ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white"
+                    : "border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-primary)]"
                 }`}
               >
                 CM A
@@ -318,10 +325,10 @@ export default function AtlasCMPage() {
               <button
                 type="button"
                 onClick={() => setActiveSlot("B")}
-                className={`rounded-md border px-2.5 py-1 font-medium ${
+                className={`rounded border px-2.5 py-1 font-medium transition ${
                   activeSlot === "B"
-                    ? "border-blue-700 bg-blue-50 text-blue-900"
-                    : "border-slate-200 bg-white text-slate-700"
+                    ? "border-[var(--accent-warm)] bg-[var(--accent-warm)] text-white"
+                    : "border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-primary)]"
                 }`}
               >
                 CM B
@@ -337,10 +344,10 @@ export default function AtlasCMPage() {
               type="button"
               onClick={() => setFamily(key)}
               aria-pressed={family === key}
-              className={`rounded-md border px-2.5 py-1 text-xs font-medium transition ${
+              className={`rounded-sm border px-2.5 py-1 text-xs font-medium transition ${
                 family === key
-                  ? "border-slate-900 bg-slate-900 text-white"
-                  : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                  ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white"
+                  : "border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
               }`}
             >
               {label}
@@ -359,28 +366,34 @@ export default function AtlasCMPage() {
               key={item.code}
               type="button"
               onClick={() => handleSelectCard(item)}
-              className={`flex flex-col gap-1 rounded-xl border p-3 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${
-                isA || isB
-                  ? "border-blue-700 bg-blue-50/70"
-                  : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
+              className={`flex flex-col gap-1 rounded-md border p-3 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)] ${
+                isA
+                  ? "border-[var(--brand-primary)] border-l-4 bg-[var(--bg-surface)]"
+                  : isB
+                    ? "border-[var(--accent-warm)] border-l-4 bg-[var(--bg-surface)]"
+                    : "border-[var(--border-default)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]/50"
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-xs font-semibold text-slate-900">{item.code}</span>
+                <span className="font-mono text-xs font-semibold text-[var(--text-primary)]">
+                  {item.code}
+                </span>
                 {isA ? (
-                  <span className="rounded bg-blue-700 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                  <span className="rounded-sm bg-[var(--brand-primary)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white">
                     A
                   </span>
                 ) : isB ? (
-                  <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                  <span className="rounded-sm bg-[var(--accent-warm)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white">
                     B
                   </span>
                 ) : (
-                  <span className="font-mono text-[11px] text-slate-400">#{item.ref_faria_79}</span>
+                  <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                    #{item.ref_faria_79}
+                  </span>
                 )}
               </div>
-              <p className="line-clamp-2 text-xs text-slate-700">{item.label_pt}</p>
-              <span className="mt-auto truncate font-mono text-[11px] text-slate-400">
+              <p className="line-clamp-2 text-xs text-[var(--text-secondary)]">{item.label_pt}</p>
+              <span className="mt-auto truncate font-mono text-[11px] text-[var(--text-muted)]">
                 {item.hamnosys_symbol}
               </span>
             </button>

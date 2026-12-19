@@ -1,1 +1,61 @@
 @import "tailwindcss";
+
+:root {
+  /* Superfícies e Fundos */
+  --bg-page: #f7f4ee;
+  --bg-surface: #ffffff;
+  --bg-subtle: #efece4;
+  --bg-video-stage: #1a1d1b;
+
+  /* Texto e Tinta */
+  --text-primary: #1c1917;
+  --text-secondary: #57534e;
+  --text-muted: #78716c;
+
+  /* Marca e Acento */
+  --brand-primary: #1e3a34;
+  --brand-hover: #142924;
+  --accent-warm: #9a4d26;
+
+  /* Bordas e Divisórias */
+  --border-default: #ddd7cb;
+  --border-strong: #bfb7a7;
+
+  /* Estados Semânticos */
+  --status-verified: #2e6b4e;
+  --status-warning: #b45309;
+  --status-error: #991b1b;
+
+  /* Compatibilidade shadcn/ui */
+  --background: var(--bg-page);
+  --foreground: var(--text-primary);
+  --primary: var(--brand-primary);
+  --accent: var(--accent-warm);
+  --border: var(--border-default);
+  --radius: 6px;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-plus-jakarta-sans), var(--font-inter), ui-sans-serif, system-ui,
+    sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
